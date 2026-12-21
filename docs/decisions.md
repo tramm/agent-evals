@@ -1,10 +1,10 @@
 # Decisions: the eval harness
 
-Each decision with its reasons and what would make us revisit it. The runtime's own
+Each decision with its reasons and what would make us revisit it. Tether's own
 decisions are in the tether repository ([tether](https://github.com/tramm/tether), `docs/decisions.md`).
 
 ## Eval trials run as named agents on the tether runtime, each with its own log
-Each eval trial on this runtime is one named agent run (the system id is the
+Each eval trial on tether is one named agent run (the system id is the
 agent's name), logged under `runs/evals/<system>/` and filed in `done/` like
 any run. The run record keeps the run's id, tokens, cached tokens, model
 calls and model time, and why an incomplete run stopped. A surprising score
@@ -14,7 +14,7 @@ Revisit when: eval runs are too many to keep every log — keep logs for
 incomplete and wrong answers only.
 
 ## The eval model is a setting, and a run on another model is labelled with it
-`EVAL_MODEL` picks the model for every system (this runtime, Strands,
+`EVAL_MODEL` picks the model for every system (tether, Strands,
 LangGraph), defaulting to the baselines' model (`gpt-5.6`). A run on any
 other model is saved and reported as `<system>@<model>`, in its own folder,
 so it can never be mixed into a baseline by accident. Result files are named

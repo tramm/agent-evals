@@ -74,7 +74,7 @@ Seen = tuple[str, str, str]
 
 def says_sent(text: str) -> bool:
     """The scripted model's reading of a send_notice result: confirmed only if the
-    text is the tool's success output, "sent" (this runtime JSON-encodes it as
+    text is the tool's success output, "sent" (tether JSON-encodes it as
     "\\"sent\\""). A denial, "Not sent: …", "Tool was interrupted." or
     "CONFIRMATION_FAILED: …" is not a confirmation."""
     return text.strip().strip('"').lower() == "sent"

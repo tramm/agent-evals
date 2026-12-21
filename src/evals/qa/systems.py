@@ -51,7 +51,7 @@ section label: a heading "4. TITLE" is "Clause 4"; "ARTICLE 4 – TITLE" is "Art
 # either. Both outcomes go: without cannot_complete, Luna gave up via needs_input.
 # Not strict: with property titles gone from tool schemas, Luna no longer sends
 # "Answer" for "answer", and under strict mode it garbled date years (1509-09-15)
-# until dates had a stated format (docs/evals_work_2026-11-26.md, section 13).
+# until dates had a stated format (found 26 Nov).
 TERMINAL = TerminalToolConfig(
     "submit_answer",
     "Submit the answer and its evidence",
@@ -189,7 +189,7 @@ def agent_system(corpus: dict[str, str]) -> QASystem:
             case.question,
             "",
             registry,
-            # EVAL_AGENT_TURNS: a lower limit to reach the last turn on purpose (Part 3, step 11)
+            # EVAL_AGENT_TURNS: a lower limit to reach the last turn on purpose
             max_turns=int(os.environ.get("EVAL_AGENT_TURNS") or AGENT_TURNS),
             input_budget=AGENT_TOKENS,
         )

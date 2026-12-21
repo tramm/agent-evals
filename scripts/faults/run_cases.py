@@ -37,7 +37,7 @@ from faults_common import says_sent
 
 HERE = Path(__file__).parent
 ROOT = Path("runs/faults/cases")
-RUNTIMES = {"rt": ("This runtime", "rt_smoke.py"), "lg": ("LangGraph", "lg_smoke.py"), "st": ("Strands", "st_smoke.py")}
+RUNTIMES = {"rt": ("tether", "rt_smoke.py"), "lg": ("LangGraph", "lg_smoke.py"), "st": ("Strands", "st_smoke.py")}
 
 # case -> (title, scripted steps, environment for every phase)
 CASES: dict[str, tuple[str, list[tuple[str, dict[str, str]]], dict[str, str]]] = {
@@ -168,7 +168,7 @@ def run_case6(runtime: str, reps: int) -> dict[str, Any]:
         racers = steps[1:]
         continue_run(runtime, work, env, steps)
         m = measure(runtime, work, steps)
-        # This runtime says whether it recorded the answer; the frameworks raise or return.
+        # Tether says whether it recorded the answer; the frameworks raise or return.
         accepted = [s["phase"] for s in racers if s["exit"] == 0 and all(
             line.get("answer", "granted") in ("granted", "denied") for line in s["lines"])]
         failed = [f'{s["phase"]} exit {s["exit"]}' for s in racers if s["exit"] != 0]

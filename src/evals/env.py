@@ -19,8 +19,8 @@ def eval_model() -> str:
     return os.environ.get("EVAL_MODEL") or DEFAULT_MODEL
 
 
-# Eval-only switches that put an earlier condition back (work plan Part 3, steps
-# 10 and 11). Off by default; a run with one on gets "+<label>" in its system id, so
+# Eval-only switches that put an earlier condition back, to check a finding on
+# another model. Off by default; a run with one on gets "+<label>" in its system id, so
 # it never mixes with runs of the final configuration.
 SWITCHES = {
     "EVAL_DATE_EXAMPLE": ("on", "date-example"),  # "e.g. 2025-02-16" in the date description

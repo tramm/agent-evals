@@ -157,8 +157,7 @@ def summary(app: AgentApp, run_id: str) -> None:
 
 def install_telemetry(phase: str) -> None:
     """TELEMETRY=batch|simple: the eval telemetry setup with that span processor,
-    writing to WORK/telemetry/spans-<phase>-<pid>.jsonl (work plan Part 2, step 5:
-    what a killed process leaves)."""
+    writing to WORK/telemetry/spans-<phase>-<pid>.jsonl (what a killed process leaves)."""
     mode = os.environ.get("TELEMETRY")
     if mode not in ("batch", "simple"):
         return

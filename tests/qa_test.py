@@ -187,7 +187,7 @@ def test_the_qa_answer_tool_cannot_give_up() -> None:
 
 
 def test_answer_schemas_have_no_titles_and_a_date_format() -> None:
-    """What every framework receives: the runtime's tool schema and tool_schema()."""
+    """What every framework receives: tether's tool schema and tool_schema()."""
     import json
 
     from tether import ToolRegistry

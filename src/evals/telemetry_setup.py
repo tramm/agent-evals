@@ -1,4 +1,4 @@
-"""Telemetry for an eval run: EVAL_TELEMETRY=1 exports this runtime's spans and
+"""Telemetry for an eval run: EVAL_TELEMETRY=1 exports tether's spans and
 metrics as JSON lines, one file each, under `<eval logs>/telemetry/`
 (`runs/evals/telemetry/`, or `$EVAL_LOGS_DIR/telemetry/`).
 

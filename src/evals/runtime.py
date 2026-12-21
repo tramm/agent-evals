@@ -25,7 +25,7 @@ EVAL_LOGS = Path(__file__).resolve().parents[2] / "runs" / "evals"
 def spend_capped(failure: str | None) -> bool:
     """Whether a trial failed on a provider's spend cap. Every later trial would fail
     the same way, so the runners stop starting new ones. Matched on the failure text,
-    which carries the code for all three systems: the runtime's error_info, and the
+    which carries the code for all three systems: tether's error_info, and the
     SDK error's message for the frameworks."""
     return bool(failure) and any(code in failure for code in SPEND_CAP_CODES)
 

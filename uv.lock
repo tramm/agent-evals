@@ -2577,7 +2577,7 @@ wheels = [
 [[package]]
 name = "tether"
 version = "0.1.0"
-source = { git = "https://github.com/tramm/tether?tag=v0.1.0#2b6fa11ae7fa553662d4eb10ea49e8fa3a37c962" }
+source = { git = "https://github.com/tramm/tether?tag=v0.1.0#d5cf6590ad7152ea66db29bb387b303b199cd557" }
 dependencies = [
     { name = "anthropic" },
     { name = "boto3" },

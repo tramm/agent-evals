@@ -1,6 +1,6 @@
 """The few tether test builders the harness uses: scripted model results for the
 runtime adapter's tests (tests/eval_runtime_test.py) and the fault scripts
-(scripts/faults/rt_smoke.py). Copied from the runtime's tests/builders.py, which
+(scripts/faults/rt_smoke.py). Copied from tether's tests/builders.py, which
 is not part of the tether package."""
 
 from itertools import count

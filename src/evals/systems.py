@@ -12,8 +12,8 @@ from .scalars.schema import NotStated, ScalarTerms
 class System:
     id: str
     describe: dict[str, Any]
-    # Agent systems (this runtime, Strands, LangGraph) return a Trial: output, failure,
-    # tokens, cached tokens, model calls, model time (and the run id on this runtime).
+    # Agent systems (tether, Strands, LangGraph) return a Trial: output, failure,
+    # tokens, cached tokens, model calls, model time (and the run id on tether).
     run: Callable[[Case], ScalarTerms | Trial | None]
 
 

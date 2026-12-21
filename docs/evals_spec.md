@@ -219,7 +219,7 @@ Both frameworks get one canonical schema, `tool_schema(ScalarTerms)`, with
 every `$ref` inlined and `discriminator` removed. Their SDKs' own conversion
 drops union types (Strands 1.64) and leaves dangling references (both), so
 without this the eval would score the SDKs' schema converters instead of the
-frameworks. Submissions are validated with pydantic, as the runtime's
+frameworks. Submissions are validated with pydantic, as tether's
 terminal tool does: Strands through a `Submission` that tells the model what
 was wrong and stops the agent once a valid one arrives; LangGraph through
 `validate_response` on the structured response.
@@ -381,4 +381,5 @@ Deterministic parts get tests; model parts get evals. No test calls a model.
   (`docs/qa_suite.md` §6.)
 - **State machine regression on `gpt-5.6-luna` (2026-11-11):** 0.980 on the
   old loop, 0.981 on the state machine, with the old loop's 2 incomplete runs
-  recovered. (`docs/evals_regression_2026-11-11.md`.)
+  recovered. (Records: the `*@gpt-5.6-luna-e72f529/` folders, old loop;
+  `agent@gpt-5.6-luna/1794398026-synthetic.jsonl` and `qa_*@gpt-5.6-luna/1794398312.jsonl`, new.)

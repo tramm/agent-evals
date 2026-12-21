@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# What telemetry a SIGKILLed process leaves, on this runtime (work plan Part 2,
-# step 5). Run from the repo root: scripts/faults/killed_telemetry.sh
+# What telemetry a SIGKILLed process leaves, on tether.
+# Run from the harness root: scripts/faults/killed_telemetry.sh
 #
 # Two kill points x two span processors (TELEMETRY=batch, as the evals use, and
 # TELEMETRY=simple, which exports each span as it ends). Lists the spans each

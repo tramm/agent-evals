@@ -1,7 +1,7 @@
 """Fixtures for every harness test.
 
 The eval tests drive the tether runtime as one of the systems under test, so the two
-things the runtime's own suite guards against are guarded here too: retries never
+things tether's own suite guards against are guarded here too: retries never
 sleep, and nothing writes run logs into the working tree.
 """
 

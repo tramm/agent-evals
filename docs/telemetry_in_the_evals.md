@@ -1,11 +1,11 @@
 # Telemetry in the evals
 
 _Measured 30 Nov 2026. How the harness turns on the tether runtime's telemetry, and
-what one run measured. The runtime's spans, metrics and logging are described in the
+what one run measured. Tether's spans, metrics and logging are described in the
 tether repository ([tether](https://github.com/tramm/tether), `docs/telemetry.md`)._
 
 **In the evals.** `EVAL_TELEMETRY=1` on either runner (`evals.run`, `evals.qa.run`)
-installs the SDK (`src/evals/telemetry_setup.py`) and writes this library's spans
+installs the SDK (`src/evals/telemetry_setup.py`) and writes tether's spans
 and metrics as JSON lines to `<eval logs>/telemetry/` (`runs/evals/telemetry/`,
 or `$EVAL_LOGS_DIR/telemetry/`). Only the `tether` scope is kept. Histogram views
 give `agent.derive.duration` millisecond buckets and `agent.log.events` count

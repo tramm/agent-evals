@@ -24,7 +24,7 @@ from .env import eval_model
 Provider = Literal["openai", "anthropic"]
 
 TIMEOUT_S = 300
-FRAMEWORK_RETRIES = 3  # the runtime's ClientConfig.max_retries default is also 3
+FRAMEWORK_RETRIES = 3  # tether's ClientConfig.max_retries default is also 3
 ANTHROPIC_CACHE = {"type": "ephemeral"}
 
 

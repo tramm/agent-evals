@@ -1,11 +1,11 @@
-"""What the runtime itself costs in an eval run (work plan Part 2, step 3).
+"""What tether itself costs in an eval run.
 
     python -m evals.telemetry_report --spans <spans.jsonl> --records <run file> [--metrics <metrics.jsonl>]
 
 Joins each `agent.run` span to its run record on `agent.run.id` = `agent_run_id`.
 For each run span, its direct children are the actions: model calls (`chat …`),
 tool calls (`execute_tool …`) and approval requests (`request_approval …`). What
-the run span spends outside them is the runtime's own overhead: deriving the
+the run span spends outside them is tether's own overhead: deriving the
 state, appending to the log, building requests, the loop. Reported per system:
 median and worst overhead, and overhead as a share of the run.
 

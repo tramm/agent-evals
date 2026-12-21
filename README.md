@@ -67,7 +67,9 @@ what LangChain's tool-form structured output (`ToolStrategy`) sends: some tool o
 every turn. Unforced, LangGraph costs what the other two do, and runs out of turns as
 Strands does.
 
-**On Claude Haiku 5.5** (2026-11-30 and 12-01, thinking off, 1 trial):
+**On Claude Haiku 5.5** (2026-11-30 and 12-01, thinking off, 1 trial). Haiku 5.5 with
+thinking off is the only current Claude model that accepts both a forced tool choice
+and thinking off, which keeps the request equal to the Luna runs:
 
 | | tether | Strands | LangGraph, forced | LangGraph, unforced |
 |---|---|---|---|---|
@@ -108,7 +110,7 @@ rescored from these with `--report`, with no model calls.
 | Scalars, 3 trials | 2026-11-26, `gpt-5.6-luna` | `agent@gpt-5.6-luna/1795693602-40485.jsonl`, `strands@…/1795693788-40921.jsonl`, `langgraph@…/1795693945-41267.jsonl` |
 | Fault cases | 2026-11-30 | `docs/faults/results_2026-11-30.json` |
 | Runtime cost | 2026-11-30, `gpt-5.6-luna` | `qa_agent@gpt-5.6-luna/1796036051-26221.jsonl`; spans and metrics in `docs/telemetry/` |
-| Earlier runs | 2026-11-10 to 11-26 | the rest of `src/evals/runs/`, cited by the dated docs (`docs/evals_*.md`) |
+| Earlier runs | 2026-11-10 to 11-26 | the rest of `src/evals/runs/`, kept as history |
 
 The one result with no record here is the 0.889 on a real agreement, which is not
 published. Some run folders carry a commit id in their name (for example
@@ -138,7 +140,7 @@ scripts/faults/run_smoke.sh
 Keys are read from the git-ignored `.env`, which overrides the shell. `EVAL_MODEL`
 picks the model for every system (default `gpt-5.6`). A run on another model is saved
 as `<system>@<model>`, so it never mixes with another model's records.
-`EVAL_TELEMETRY=1` also writes the runtime's spans and metrics.
+`EVAL_TELEMETRY=1` also writes tether's spans and metrics.
 
 ## Documentation
 
@@ -150,8 +152,6 @@ as `<system>@<model>`, so it never mixes with another model's records.
 | [synthetic_corpus.md](docs/synthetic_corpus.md) | How the corpus is generated, its decisions and results |
 | [fault_injection.md](docs/fault_injection.md) | The eight interrupted-run cases: configurations, results, limits |
 | [decisions.md](docs/decisions.md) | The harness's design decisions |
-| [parked.md](docs/parked.md) | Open items |
-| `evals_*.md` | Dated notes on each eval run: method, results, findings |
 
 ## Licence
 
