@@ -1,0 +1,11 @@
+{
+  "model": "claude-opus-5-5",
+  "request_id": "req_011CgQhvHSHMpFahipTuxZ7F",
+  "system": "You draft single clauses for Indian integrated facilities management (IFM) service agreements between a client and a service provider, in the register of Indian commercial contracts (\"This Agreement shall ...\").\n\nRules:\n- Output only the clause body: no heading, no clause number, no markdown, no commentary.\n- Refer to the parties only as \"the Client\" and \"the Service Provider\".\n- Copy every REQUIRED PHRASE into the clause exactly as written, character for character.\n- Do not state any term, date, number, duration, period, amount or obligation that is not listed. If a detail is unspecified, omit it rather than inventing it.\n- Do not number sub-clauses with digits.",
+  "prompt": "Clause: Consideration & Payments\n\nFacts and instructions:\n- The Consideration is the monthly manpower cost for the personnel deployed, billed against monthly invoices raised by the Service Provider.\n- Mention that any statutory revision of minimum wages shall be passed on, without stating any amount or rate.\n- The Service Provider is entitled to a service margin of \"5.0%\" on the total manpower cost.\n- The Service Provider raises its invoice \"on the 7th day of each month\".\n- The Client pays undisputed invoices \"within 60 days of receipt of\" a valid invoice.\n\nREQUIRED PHRASES (copy exactly):\n- 5.0%\n- on the 7th day of each month\n- within 60 days of receipt of\n\nLayout: two short paragraphs.",
+  "text": "In consideration of the services rendered under this Agreement, the Client shall pay the Service Provider the monthly manpower cost for the personnel deployed (the \"Consideration\"), which shall be billed against monthly invoices raised by the Service Provider. Any statutory revision of minimum wages shall be passed on to the Client and reflected in the Consideration accordingly. In addition to the Consideration, the Service Provider shall be entitled to a service margin of 5.0% on the total manpower cost.\n\nThe Service Provider shall raise its invoice on the 7th day of each month, and the Client shall pay all undisputed invoices within 60 days of receipt of a valid invoice.",
+  "usage": {
+    "input": 481,
+    "output": 458
+  }
+}

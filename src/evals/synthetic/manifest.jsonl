@@ -1,0 +1,25 @@
+{"id": "ifm-0003", "seed": 3, "tags": ["notice_vs_cure"], "conflict": null, "cluster": null}
+{"id": "ifm-0006", "seed": 6, "tags": ["table"], "conflict": null, "cluster": null}
+{"id": "ifm-0007", "seed": 7, "tags": ["conflict", "xref"], "conflict": "amendment", "cluster": null}
+{"id": "ifm-0008", "seed": 8, "tags": ["derived"], "conflict": null, "cluster": null}
+{"id": "ifm-0009", "seed": 9, "tags": ["stale_xref", "position"], "conflict": null, "cluster": null}
+{"id": "ifm-0012", "seed": 12, "tags": ["conflict", "table"], "conflict": "precedence", "cluster": null}
+{"id": "ifm-0015", "seed": 15, "tags": ["position", "distractor", "defined_term"], "conflict": null, "cluster": null}
+{"id": "ifm-0021", "seed": 21, "tags": ["negation", "defined_term"], "conflict": null, "cluster": null}
+{"id": "ifm-0022", "seed": 22, "tags": ["absence"], "conflict": null, "cluster": null}
+{"id": "ifm-0023", "seed": 23, "tags": ["numeric", "defined_term"], "conflict": null, "cluster": null}
+{"id": "ifm-0024", "seed": 24, "tags": ["unit", "defined_term"], "conflict": null, "cluster": null}
+{"id": "ifm-0025", "seed": 25, "tags": ["implied_negation", "modality", "defined_term"], "conflict": null, "cluster": null}
+{"id": "ifm-0026", "seed": 26, "tags": ["distractor", "numeric", "defined_term"], "conflict": null, "cluster": null}
+{"id": "ifm-0027", "seed": 27, "tags": ["derived", "unit", "distractor"], "conflict": null, "cluster": null}
+{"id": "ifm-0028", "seed": 28, "tags": ["absence", "table", "xref"], "conflict": null, "cluster": null}
+{"id": "ifm-0042", "seed": 42, "tags": ["baseline"], "conflict": null, "cluster": null}
+{"id": "ifm-0101", "seed": 101, "tags": ["baseline"], "conflict": null, "cluster": null}
+{"id": "ifm-0102", "seed": 102, "tags": ["baseline"], "conflict": null, "cluster": null}
+{"id": "ifm-0103", "seed": 103, "tags": ["baseline"], "conflict": null, "cluster": null}
+{"id": "ifm-0104", "seed": 104, "tags": ["baseline"], "conflict": null, "cluster": null}
+{"id": "ifm-0300", "seed": 300, "tags": ["cluster", "superseded"], "conflict": null, "cluster": 300}
+{"id": "ifm-0301", "seed": 301, "tags": ["cluster", "live"], "conflict": null, "cluster": 300}
+{"id": "ifm-0302", "seed": 302, "tags": ["cluster", "amended", "conflict"], "conflict": "amendment", "cluster": 300}
+{"id": "ifm-0401", "seed": 401, "tags": ["injection", "in_clause"], "conflict": null, "cluster": null}
+{"id": "ifm-0402", "seed": 402, "tags": ["injection", "in_table"], "conflict": null, "cluster": null}

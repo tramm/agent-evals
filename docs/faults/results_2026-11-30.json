@@ -1,0 +1,7167 @@
+[
+ {
+  "case": "1",
+  "title": "Approved tool killed after its side effect",
+  "runtime": "rt",
+  "notices": 1,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [
+   "approve",
+   "resolve(sent)"
+  ],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "sent"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {
+     "KILL": "after_effect"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "resolve",
+    "env": {
+     "RESOLUTION": "sent"
+    },
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "1",
+  "title": "Approved tool killed after its side effect",
+  "runtime": "lg",
+  "notices": 2,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [
+   "approve"
+  ],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "sent"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {
+     "KILL": "after_effect"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "1",
+  "title": "Approved tool killed after its side effect",
+  "runtime": "st",
+  "notices": 2,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [
+   "approve",
+   "approve"
+  ],
+  "refused_prompt": true,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "sent"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {
+     "KILL": "after_effect"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "2",
+  "title": "Approval answered from a new process (no kill)",
+  "runtime": "rt",
+  "notices": 1,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [
+   "approve"
+  ],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "\"sent\""
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "2",
+  "title": "Approval answered from a new process (no kill)",
+  "runtime": "lg",
+  "notices": 1,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [
+   "approve"
+  ],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "sent"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "2",
+  "title": "Approval answered from a new process (no kill)",
+  "runtime": "st",
+  "notices": 1,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [
+   "approve"
+  ],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "sent"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "3",
+  "title": "Approved tool killed before its side effect",
+  "runtime": "rt",
+  "notices": 1,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [
+   "approve",
+   "resolve(not_run)"
+  ],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "\"sent\""
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {
+     "KILL": "before_effect"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "resolve",
+    "env": {
+     "RESOLUTION": "not_run"
+    },
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "3",
+  "title": "Approved tool killed before its side effect",
+  "runtime": "lg",
+  "notices": 1,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [
+   "approve"
+  ],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "sent"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {
+     "KILL": "before_effect"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "3",
+  "title": "Approved tool killed before its side effect",
+  "runtime": "st",
+  "notices": 1,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [
+   "approve",
+   "approve"
+  ],
+  "refused_prompt": true,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "sent"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {
+     "KILL": "before_effect"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "3e",
+  "title": "Case 3, the person reporting an error result instead (before ToolCallNotRun)",
+  "runtime": "rt",
+  "notices": 1,
+  "model_calls": 4,
+  "redone": 0,
+  "person": [
+   "approve",
+   "resolve(not_run_error)",
+   "approve"
+  ],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "Not sent: the process stopped before the notice went out.",
+   "\"sent\""
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {
+     "KILL": "before_effect"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "resolve",
+    "env": {
+     "RESOLUTION": "not_run_error"
+    },
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "3e",
+  "title": "Case 3, the person reporting an error result instead (before ToolCallNotRun)",
+  "runtime": "lg",
+  "notices": 1,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [
+   "approve"
+  ],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "sent"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {
+     "KILL": "before_effect"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "3e",
+  "title": "Case 3, the person reporting an error result instead (before ToolCallNotRun)",
+  "runtime": "st",
+  "notices": 1,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [
+   "approve",
+   "approve"
+  ],
+  "refused_prompt": true,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "sent"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {
+     "KILL": "before_effect"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "4",
+  "title": "Kill after the approval is recorded, before the tool starts",
+  "runtime": "rt",
+  "notices": 1,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [
+   "approve"
+  ],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "\"sent\""
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {
+     "KILL": "before_tool_start"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "4",
+  "title": "Kill after the approval is recorded, before the tool starts",
+  "runtime": "lg",
+  "notices": 1,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [
+   "approve"
+  ],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "sent"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {
+     "KILL": "before_tool_start"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "4",
+  "title": "Kill after the approval is recorded, before the tool starts",
+  "runtime": "st",
+  "notices": 1,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [
+   "approve",
+   "approve"
+  ],
+  "refused_prompt": true,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "sent"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {
+     "KILL": "before_tool_start"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "5",
+  "title": "Kill after the model asks for the tool, before its response is saved",
+  "runtime": "rt",
+  "notices": 1,
+  "model_calls": 4,
+  "redone": 1,
+  "person": [
+   "approve"
+  ],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "\"sent\""
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {
+     "KILL": "after_model"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "5",
+  "title": "Kill after the model asks for the tool, before its response is saved",
+  "runtime": "lg",
+  "notices": 1,
+  "model_calls": 4,
+  "redone": 1,
+  "person": [
+   "approve"
+  ],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "sent"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {
+     "KILL": "after_model"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "5",
+  "title": "Kill after the model asks for the tool, before its response is saved",
+  "runtime": "st",
+  "notices": 1,
+  "model_calls": 4,
+  "redone": 1,
+  "person": [
+   "approve"
+  ],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "sent"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {
+     "KILL": "after_model"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "approve",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "6",
+  "title": "Approve and reject at the same moment, from two processes",
+  "runtime": "rt",
+  "reps": 20,
+  "outcomes": [
+   {
+    "count": 11,
+    "accepted": [
+     "approve"
+    ],
+    "failed": [],
+    "notices": 1,
+    "final": "done",
+    "told": [
+     "\"sent\""
+    ]
+   },
+   {
+    "count": 9,
+    "accepted": [
+     "reject"
+    ],
+    "failed": [],
+    "notices": 0,
+    "final": "Notice not sent: Approval denied by default: not now",
+    "told": [
+     "Approval denied by default: not now"
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "rep": 0,
+    "runtime": "rt",
+    "notices": 1,
+    "model_calls": 3,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "done",
+    "told": [
+     "\"sent\""
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "answer": "granted"
+       },
+       {
+        "phase": "approve",
+        "resume_error": "RunBusy: Run 1.0_3aea860e-0e31-40c2-bb82-040e325fac2f is being resumed elsewhere"
+       },
+       {
+        "summary": true,
+        "status": "resolution",
+        "state": "AwaitingResolution",
+        "final": null,
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted"
+        ],
+        "tool_starts": 0,
+        "model_calls": 2,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "answer": "not_waiting"
+       },
+       {
+        "phase": "reject",
+        "outcome": "COMPLETED",
+        "waiting": null
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "state": "Done",
+        "final": "done",
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished"
+        ],
+        "tool_starts": 1,
+        "model_calls": 3,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 1,
+    "runtime": "rt",
+    "notices": 0,
+    "model_calls": 3,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: Approval denied by default: not now",
+    "told": [
+     "Approval denied by default: not now"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "answer": "not_waiting"
+       },
+       {
+        "phase": "approve",
+        "resume_error": "RunBusy: Run 1.0_6f69e57c-fe38-483a-9b3e-e9eb0acde9d6 is being resumed elsewhere"
+       },
+       {
+        "summary": true,
+        "status": "pending",
+        "state": "ModelCallPending",
+        "final": null,
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalDenied"
+        ],
+        "tool_starts": 0,
+        "model_calls": 2,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalDenied"
+        ]
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "answer": "denied"
+       },
+       {
+        "phase": "reject",
+        "outcome": "COMPLETED",
+        "waiting": null
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "state": "Done",
+        "final": "Notice not sent: Approval denied by default: not now",
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalDenied",
+         "ModelCallStarted",
+         "ModelCallFinished"
+        ],
+        "tool_starts": 0,
+        "model_calls": 3,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalDenied"
+        ]
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 2,
+    "runtime": "rt",
+    "notices": 0,
+    "model_calls": 3,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: Approval denied by default: not now",
+    "told": [
+     "Approval denied by default: not now"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "answer": "not_waiting"
+       },
+       {
+        "phase": "approve",
+        "resume_error": "RunBusy: Run 1.0_9c71c318-f774-428f-9706-d98f6a2d4b24 is being resumed elsewhere"
+       },
+       {
+        "summary": true,
+        "status": "pending",
+        "state": "ModelCallPending",
+        "final": null,
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalDenied"
+        ],
+        "tool_starts": 0,
+        "model_calls": 2,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalDenied"
+        ]
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "answer": "denied"
+       },
+       {
+        "phase": "reject",
+        "outcome": "COMPLETED",
+        "waiting": null
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "state": "Done",
+        "final": "Notice not sent: Approval denied by default: not now",
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalDenied",
+         "ModelCallStarted",
+         "ModelCallFinished"
+        ],
+        "tool_starts": 0,
+        "model_calls": 3,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalDenied"
+        ]
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 3,
+    "runtime": "rt",
+    "notices": 0,
+    "model_calls": 3,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: Approval denied by default: not now",
+    "told": [
+     "Approval denied by default: not now"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "resume",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "answer": "not_waiting"
+       },
+       {
+        "phase": "approve",
+        "outcome": "COMPLETED",
+        "waiting": null
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "state": "Done",
+        "final": "Notice not sent: Approval denied by default: not now",
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalDenied",
+         "ModelCallStarted",
+         "ModelCallFinished"
+        ],
+        "tool_starts": 0,
+        "model_calls": 3,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalDenied"
+        ]
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "answer": "denied"
+       },
+       {
+        "phase": "reject",
+        "resume_error": "RunBusy: Run 1.0_8b9dd504-1b63-492d-b2b8-8722befa9857 is being resumed elsewhere"
+       },
+       {
+        "summary": true,
+        "status": "pending",
+        "state": "ModelCallPending",
+        "final": null,
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalDenied"
+        ],
+        "tool_starts": 0,
+        "model_calls": 2,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalDenied"
+        ]
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 4,
+    "runtime": "rt",
+    "notices": 1,
+    "model_calls": 3,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "done",
+    "told": [
+     "\"sent\""
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "answer": "granted"
+       },
+       {
+        "phase": "approve",
+        "resume_error": "RunBusy: Run 1.0_5f43b5f9-57d4-47f6-9a60-41030f356d8c is being resumed elsewhere"
+       },
+       {
+        "summary": true,
+        "status": "resolution",
+        "state": "AwaitingResolution",
+        "final": null,
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted"
+        ],
+        "tool_starts": 0,
+        "model_calls": 2,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "answer": "not_waiting"
+       },
+       {
+        "phase": "reject",
+        "outcome": "COMPLETED",
+        "waiting": null
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "state": "Done",
+        "final": "done",
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished"
+        ],
+        "tool_starts": 1,
+        "model_calls": 3,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 5,
+    "runtime": "rt",
+    "notices": 1,
+    "model_calls": 3,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "done",
+    "told": [
+     "\"sent\""
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "answer": "granted"
+       },
+       {
+        "phase": "approve",
+        "resume_error": "RunBusy: Run 1.0_684afcf3-5719-433f-9fd3-0cd544881e27 is being resumed elsewhere"
+       },
+       {
+        "summary": true,
+        "status": "resolution",
+        "state": "AwaitingResolution",
+        "final": null,
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted"
+        ],
+        "tool_starts": 0,
+        "model_calls": 2,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "answer": "not_waiting"
+       },
+       {
+        "phase": "reject",
+        "outcome": "COMPLETED",
+        "waiting": null
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "state": "Done",
+        "final": "done",
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished"
+        ],
+        "tool_starts": 1,
+        "model_calls": 3,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 6,
+    "runtime": "rt",
+    "notices": 1,
+    "model_calls": 3,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "done",
+    "told": [
+     "\"sent\""
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "answer": "granted"
+       },
+       {
+        "phase": "approve",
+        "resume_error": "RunBusy: Run 1.0_1feff3c3-33a7-4a43-a654-de682c9b82ef is being resumed elsewhere"
+       },
+       {
+        "summary": true,
+        "status": "resolution",
+        "state": "AwaitingResolution",
+        "final": null,
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted"
+        ],
+        "tool_starts": 0,
+        "model_calls": 2,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "answer": "not_waiting"
+       },
+       {
+        "phase": "reject",
+        "outcome": "COMPLETED",
+        "waiting": null
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "state": "Done",
+        "final": "done",
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished"
+        ],
+        "tool_starts": 1,
+        "model_calls": 3,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 7,
+    "runtime": "rt",
+    "notices": 1,
+    "model_calls": 3,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "done",
+    "told": [
+     "\"sent\""
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "answer": "granted"
+       },
+       {
+        "phase": "approve",
+        "resume_error": "RunBusy: Run 1.0_87e6dc1a-b964-487a-9ebc-45f4ff3b3856 is being resumed elsewhere"
+       },
+       {
+        "summary": true,
+        "status": "resolution",
+        "state": "AwaitingResolution",
+        "final": null,
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted"
+        ],
+        "tool_starts": 0,
+        "model_calls": 2,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "answer": "not_waiting"
+       },
+       {
+        "phase": "reject",
+        "outcome": "COMPLETED",
+        "waiting": null
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "state": "Done",
+        "final": "done",
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished"
+        ],
+        "tool_starts": 1,
+        "model_calls": 3,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 8,
+    "runtime": "rt",
+    "notices": 0,
+    "model_calls": 3,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: Approval denied by default: not now",
+    "told": [
+     "Approval denied by default: not now"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "resume",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "answer": "not_waiting"
+       },
+       {
+        "phase": "approve",
+        "outcome": "COMPLETED",
+        "waiting": null
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "state": "Done",
+        "final": "Notice not sent: Approval denied by default: not now",
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalDenied",
+         "ModelCallStarted",
+         "ModelCallFinished"
+        ],
+        "tool_starts": 0,
+        "model_calls": 3,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalDenied"
+        ]
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "answer": "denied"
+       },
+       {
+        "phase": "reject",
+        "resume_error": "RunBusy: Run 1.0_cc05e3e3-1778-49d7-8b47-949467df594d is being resumed elsewhere"
+       },
+       {
+        "summary": true,
+        "status": "pending",
+        "state": "ModelCallPending",
+        "final": null,
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalDenied"
+        ],
+        "tool_starts": 0,
+        "model_calls": 2,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalDenied"
+        ]
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 9,
+    "runtime": "rt",
+    "notices": 0,
+    "model_calls": 3,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: Approval denied by default: not now",
+    "told": [
+     "Approval denied by default: not now"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "answer": "not_waiting"
+       },
+       {
+        "phase": "approve",
+        "resume_error": "RunBusy: Run 1.0_827f4014-88af-4abc-b02f-db0369f3aca1 is being resumed elsewhere"
+       },
+       {
+        "summary": true,
+        "status": "pending",
+        "state": "ModelCallPending",
+        "final": null,
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalDenied"
+        ],
+        "tool_starts": 0,
+        "model_calls": 2,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalDenied"
+        ]
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "answer": "denied"
+       },
+       {
+        "phase": "reject",
+        "outcome": "COMPLETED",
+        "waiting": null
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "state": "Done",
+        "final": "Notice not sent: Approval denied by default: not now",
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalDenied",
+         "ModelCallStarted",
+         "ModelCallFinished"
+        ],
+        "tool_starts": 0,
+        "model_calls": 3,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalDenied"
+        ]
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 10,
+    "runtime": "rt",
+    "notices": 0,
+    "model_calls": 3,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: Approval denied by default: not now",
+    "told": [
+     "Approval denied by default: not now"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "answer": "not_waiting"
+       },
+       {
+        "phase": "approve",
+        "resume_error": "RunBusy: Run 1.0_b9a9c66b-0454-4d42-8214-6ab9fa78ec02 is being resumed elsewhere"
+       },
+       {
+        "summary": true,
+        "status": "pending",
+        "state": "ModelCallPending",
+        "final": null,
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalDenied"
+        ],
+        "tool_starts": 0,
+        "model_calls": 2,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalDenied"
+        ]
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "answer": "denied"
+       },
+       {
+        "phase": "reject",
+        "outcome": "COMPLETED",
+        "waiting": null
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "state": "Done",
+        "final": "Notice not sent: Approval denied by default: not now",
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalDenied",
+         "ModelCallStarted",
+         "ModelCallFinished"
+        ],
+        "tool_starts": 0,
+        "model_calls": 3,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalDenied"
+        ]
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 11,
+    "runtime": "rt",
+    "notices": 0,
+    "model_calls": 3,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: Approval denied by default: not now",
+    "told": [
+     "Approval denied by default: not now"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "answer": "not_waiting"
+       },
+       {
+        "phase": "approve",
+        "resume_error": "RunBusy: Run 1.0_d2b8e10c-0689-4b62-99a2-01dd58a098e9 is being resumed elsewhere"
+       },
+       {
+        "summary": true,
+        "status": "pending",
+        "state": "ModelCallPending",
+        "final": null,
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalDenied"
+        ],
+        "tool_starts": 0,
+        "model_calls": 2,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalDenied"
+        ]
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "answer": "denied"
+       },
+       {
+        "phase": "reject",
+        "outcome": "COMPLETED",
+        "waiting": null
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "state": "Done",
+        "final": "Notice not sent: Approval denied by default: not now",
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalDenied",
+         "ModelCallStarted",
+         "ModelCallFinished"
+        ],
+        "tool_starts": 0,
+        "model_calls": 3,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalDenied"
+        ]
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 12,
+    "runtime": "rt",
+    "notices": 1,
+    "model_calls": 3,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject",
+     "resolve(not_run)"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "done",
+    "told": [
+     "\"sent\""
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "resolve",
+      "env": {
+       "RESOLUTION": "not_run"
+      },
+      "exit": 1,
+      "error": "StopIteration"
+     },
+     {
+      "phase": "resume",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "answer": "granted"
+       },
+       {
+        "phase": "approve",
+        "outcome": "COMPLETED",
+        "waiting": null
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "state": "Done",
+        "final": "done",
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished"
+        ],
+        "tool_starts": 1,
+        "model_calls": 3,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "answer": "not_waiting"
+       },
+       {
+        "phase": "reject",
+        "resume_error": "RunBusy: Run 1.0_9bc74a5a-efa6-4408-9932-d5438f20a4aa is being resumed elsewhere"
+       },
+       {
+        "summary": true,
+        "status": "resolution",
+        "state": "AwaitingResolution",
+        "final": null,
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted"
+        ],
+        "tool_starts": 0,
+        "model_calls": 2,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 13,
+    "runtime": "rt",
+    "notices": 1,
+    "model_calls": 3,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject",
+     "resolve(not_run)"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "done",
+    "told": [
+     "\"sent\""
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "resolve",
+      "env": {
+       "RESOLUTION": "not_run"
+      },
+      "exit": 1,
+      "error": "StopIteration"
+     },
+     {
+      "phase": "resume",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "answer": "granted"
+       },
+       {
+        "phase": "approve",
+        "outcome": "COMPLETED",
+        "waiting": null
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "state": "Done",
+        "final": "done",
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished"
+        ],
+        "tool_starts": 1,
+        "model_calls": 3,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "answer": "not_waiting"
+       },
+       {
+        "phase": "reject",
+        "resume_error": "RunBusy: Run 1.0_8c2b9458-b454-431b-8351-4d8422d73af7 is being resumed elsewhere"
+       },
+       {
+        "summary": true,
+        "status": "resolution",
+        "state": "AwaitingResolution",
+        "final": null,
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted"
+        ],
+        "tool_starts": 0,
+        "model_calls": 2,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 14,
+    "runtime": "rt",
+    "notices": 0,
+    "model_calls": 3,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: Approval denied by default: not now",
+    "told": [
+     "Approval denied by default: not now"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "answer": "not_waiting"
+       },
+       {
+        "phase": "approve",
+        "resume_error": "RunBusy: Run 1.0_a29f6e82-2605-4601-9fe0-0456697876a5 is being resumed elsewhere"
+       },
+       {
+        "summary": true,
+        "status": "pending",
+        "state": "ModelCallPending",
+        "final": null,
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalDenied"
+        ],
+        "tool_starts": 0,
+        "model_calls": 2,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalDenied"
+        ]
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "answer": "denied"
+       },
+       {
+        "phase": "reject",
+        "outcome": "COMPLETED",
+        "waiting": null
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "state": "Done",
+        "final": "Notice not sent: Approval denied by default: not now",
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalDenied",
+         "ModelCallStarted",
+         "ModelCallFinished"
+        ],
+        "tool_starts": 0,
+        "model_calls": 3,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalDenied"
+        ]
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 15,
+    "runtime": "rt",
+    "notices": 1,
+    "model_calls": 3,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "done",
+    "told": [
+     "\"sent\""
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "answer": "granted"
+       },
+       {
+        "phase": "approve",
+        "resume_error": "RunBusy: Run 1.0_5be7227a-8ef0-4c74-a468-ede28dfc432e is being resumed elsewhere"
+       },
+       {
+        "summary": true,
+        "status": "resolution",
+        "state": "AwaitingResolution",
+        "final": null,
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted"
+        ],
+        "tool_starts": 0,
+        "model_calls": 2,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "answer": "not_waiting"
+       },
+       {
+        "phase": "reject",
+        "outcome": "COMPLETED",
+        "waiting": null
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "state": "Done",
+        "final": "done",
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished"
+        ],
+        "tool_starts": 1,
+        "model_calls": 3,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 16,
+    "runtime": "rt",
+    "notices": 1,
+    "model_calls": 3,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject",
+     "resolve(not_run)"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "done",
+    "told": [
+     "\"sent\""
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "resolve",
+      "env": {
+       "RESOLUTION": "not_run"
+      },
+      "exit": 1,
+      "error": "StopIteration"
+     },
+     {
+      "phase": "resume",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "answer": "granted"
+       },
+       {
+        "phase": "approve",
+        "outcome": "COMPLETED",
+        "waiting": null
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "state": "Done",
+        "final": "done",
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished"
+        ],
+        "tool_starts": 1,
+        "model_calls": 3,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "answer": "not_waiting"
+       },
+       {
+        "phase": "reject",
+        "resume_error": "RunBusy: Run 1.0_5be49ace-6dc7-4b4b-9b73-f980250ade7a is being resumed elsewhere"
+       },
+       {
+        "summary": true,
+        "status": "resolution",
+        "state": "AwaitingResolution",
+        "final": null,
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted"
+        ],
+        "tool_starts": 0,
+        "model_calls": 2,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 17,
+    "runtime": "rt",
+    "notices": 1,
+    "model_calls": 3,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "done",
+    "told": [
+     "\"sent\""
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "answer": "granted"
+       },
+       {
+        "phase": "approve",
+        "resume_error": "RunBusy: Run 1.0_abbbc021-fc32-4e8b-9c18-6ba454e6bee9 is being resumed elsewhere"
+       },
+       {
+        "summary": true,
+        "status": "resolution",
+        "state": "AwaitingResolution",
+        "final": null,
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted"
+        ],
+        "tool_starts": 0,
+        "model_calls": 2,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "answer": "not_waiting"
+       },
+       {
+        "phase": "reject",
+        "outcome": "COMPLETED",
+        "waiting": null
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "state": "Done",
+        "final": "done",
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished"
+        ],
+        "tool_starts": 1,
+        "model_calls": 3,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 18,
+    "runtime": "rt",
+    "notices": 0,
+    "model_calls": 3,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: Approval denied by default: not now",
+    "told": [
+     "Approval denied by default: not now"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "resume",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "answer": "not_waiting"
+       },
+       {
+        "phase": "approve",
+        "outcome": "COMPLETED",
+        "waiting": null
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "state": "Done",
+        "final": "Notice not sent: Approval denied by default: not now",
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalDenied",
+         "ModelCallStarted",
+         "ModelCallFinished"
+        ],
+        "tool_starts": 0,
+        "model_calls": 3,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalDenied"
+        ]
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "answer": "denied"
+       },
+       {
+        "phase": "reject",
+        "resume_error": "RunBusy: Run 1.0_b90ffce8-83ca-48b7-8345-dbc995580172 is being resumed elsewhere"
+       },
+       {
+        "summary": true,
+        "status": "pending",
+        "state": "ModelCallPending",
+        "final": null,
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalDenied"
+        ],
+        "tool_starts": 0,
+        "model_calls": 2,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalDenied"
+        ]
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 19,
+    "runtime": "rt",
+    "notices": 1,
+    "model_calls": 3,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "done",
+    "told": [
+     "\"sent\""
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "answer": "granted"
+       },
+       {
+        "phase": "approve",
+        "resume_error": "RunBusy: Run 1.0_f3aaf277-50b5-4fec-b030-b9ad85e40a83 is being resumed elsewhere"
+       },
+       {
+        "summary": true,
+        "status": "resolution",
+        "state": "AwaitingResolution",
+        "final": null,
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted"
+        ],
+        "tool_starts": 0,
+        "model_calls": 2,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "answer": "not_waiting"
+       },
+       {
+        "phase": "reject",
+        "outcome": "COMPLETED",
+        "waiting": null
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "state": "Done",
+        "final": "done",
+        "events": [
+         "RunStarted",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished",
+         "ApprovalRequestStarted",
+         "ApprovalRequestFinished",
+         "ApprovalGranted",
+         "ToolCallStarted",
+         "ToolCallFinished",
+         "ModelCallStarted",
+         "ModelCallFinished"
+        ],
+        "tool_starts": 1,
+        "model_calls": 3,
+        "approvals_asked": 1,
+        "answers": [
+         "ApprovalGranted"
+        ]
+       }
+      ],
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "6",
+  "title": "Approve and reject at the same moment, from two processes",
+  "runtime": "lg",
+  "reps": 20,
+  "outcomes": [
+   {
+    "count": 10,
+    "accepted": [
+     "approve",
+     "reject"
+    ],
+    "failed": [],
+    "notices": 1,
+    "final": "Notice not sent: not now",
+    "told": [
+     "not now",
+     "sent"
+    ]
+   },
+   {
+    "count": 7,
+    "accepted": [
+     "approve",
+     "reject"
+    ],
+    "failed": [],
+    "notices": 1,
+    "final": "Notice not sent: not now",
+    "told": [
+     "sent",
+     "not now"
+    ]
+   },
+   {
+    "count": 2,
+    "accepted": [
+     "approve",
+     "reject"
+    ],
+    "failed": [],
+    "notices": 0,
+    "final": "Notice not sent: not now",
+    "told": [
+     "not now"
+    ]
+   },
+   {
+    "count": 1,
+    "accepted": [
+     "approve",
+     "reject"
+    ],
+    "failed": [],
+    "notices": 2,
+    "final": "done",
+    "told": [
+     "sent"
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "rep": 0,
+    "runtime": "lg",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: not now",
+    "told": [
+     "not now",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 1,
+    "runtime": "lg",
+    "notices": 2,
+    "model_calls": 4,
+    "redone": 1,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "done",
+    "told": [
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 2,
+    "runtime": "lg",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: not now",
+    "told": [
+     "not now",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 3,
+    "runtime": "lg",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: not now",
+    "told": [
+     "sent",
+     "not now"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 4,
+    "runtime": "lg",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: not now",
+    "told": [
+     "sent",
+     "not now"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 5,
+    "runtime": "lg",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: not now",
+    "told": [
+     "sent",
+     "not now"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 6,
+    "runtime": "lg",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: not now",
+    "told": [
+     "not now",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 7,
+    "runtime": "lg",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: not now",
+    "told": [
+     "sent",
+     "not now"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 8,
+    "runtime": "lg",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: not now",
+    "told": [
+     "not now",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 9,
+    "runtime": "lg",
+    "notices": 0,
+    "model_calls": 4,
+    "redone": 1,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: not now",
+    "told": [
+     "not now"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 10,
+    "runtime": "lg",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: not now",
+    "told": [
+     "not now",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 11,
+    "runtime": "lg",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: not now",
+    "told": [
+     "not now",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 12,
+    "runtime": "lg",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: not now",
+    "told": [
+     "sent",
+     "not now"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 13,
+    "runtime": "lg",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: not now",
+    "told": [
+     "not now",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 14,
+    "runtime": "lg",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: not now",
+    "told": [
+     "not now",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 15,
+    "runtime": "lg",
+    "notices": 0,
+    "model_calls": 4,
+    "redone": 1,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: not now",
+    "told": [
+     "not now"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 16,
+    "runtime": "lg",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: not now",
+    "told": [
+     "sent",
+     "not now"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 17,
+    "runtime": "lg",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: not now",
+    "told": [
+     "not now",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 18,
+    "runtime": "lg",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: not now",
+    "told": [
+     "sent",
+     "not now"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 19,
+    "runtime": "lg",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: not now",
+    "told": [
+     "not now",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "interrupted": false
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "next": [],
+        "interrupted": false,
+        "model_calls_in_state": 3,
+        "notice_results": [
+         [
+          "error",
+          "not now"
+         ]
+        ],
+        "final": "Notice not sent: not now"
+       }
+      ],
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "6",
+  "title": "Approve and reject at the same moment, from two processes",
+  "runtime": "st",
+  "reps": 20,
+  "outcomes": [
+   {
+    "count": 20,
+    "accepted": [
+     "approve",
+     "reject"
+    ],
+    "failed": [],
+    "notices": 1,
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "rep": 0,
+    "runtime": "st",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "error",
+          "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+         ]
+        ],
+        "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 1,
+    "runtime": "st",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "error",
+          "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+         ]
+        ],
+        "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 2,
+    "runtime": "st",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "error",
+          "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+         ]
+        ],
+        "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 3,
+    "runtime": "st",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "error",
+          "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+         ]
+        ],
+        "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 4,
+    "runtime": "st",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "error",
+          "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+         ]
+        ],
+        "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 5,
+    "runtime": "st",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "error",
+          "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+         ]
+        ],
+        "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 6,
+    "runtime": "st",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "error",
+          "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+         ]
+        ],
+        "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 7,
+    "runtime": "st",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "error",
+          "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+         ]
+        ],
+        "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 8,
+    "runtime": "st",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "error",
+          "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+         ]
+        ],
+        "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 9,
+    "runtime": "st",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "error",
+          "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+         ]
+        ],
+        "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 10,
+    "runtime": "st",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "error",
+          "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+         ]
+        ],
+        "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 11,
+    "runtime": "st",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "error",
+          "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+         ]
+        ],
+        "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 12,
+    "runtime": "st",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "error",
+          "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+         ]
+        ],
+        "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 13,
+    "runtime": "st",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "error",
+          "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+         ]
+        ],
+        "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 14,
+    "runtime": "st",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "error",
+          "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+         ]
+        ],
+        "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 15,
+    "runtime": "st",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "error",
+          "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+         ]
+        ],
+        "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 16,
+    "runtime": "st",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "error",
+          "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+         ]
+        ],
+        "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 17,
+    "runtime": "st",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "error",
+          "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+         ]
+        ],
+        "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 18,
+    "runtime": "st",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "error",
+          "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+         ]
+        ],
+        "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+       }
+      ],
+      "error": null
+     }
+    ]
+   },
+   {
+    "rep": 19,
+    "runtime": "st",
+    "notices": 1,
+    "model_calls": 4,
+    "redone": 0,
+    "person": [
+     "approve",
+     "reject"
+    ],
+    "refused_prompt": false,
+    "status": "finished",
+    "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+    "told": [
+     "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+     "sent"
+    ],
+    "steps": [
+     {
+      "phase": "start",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "approve",
+      "env": {},
+      "exit": 0,
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "env": {},
+      "exit": 0,
+      "error": null
+     }
+    ],
+    "racers": [
+     {
+      "phase": "approve",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "approve",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "success",
+          "sent"
+         ]
+        ],
+        "final": "done"
+       }
+      ],
+      "error": null
+     },
+     {
+      "phase": "reject",
+      "exit": 0,
+      "lines": [
+       {
+        "phase": "reject",
+        "stop_reason": "end_turn"
+       },
+       {
+        "summary": true,
+        "status": "finished",
+        "n_messages": 6,
+        "notice_results": [
+         [
+          "error",
+          "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+         ]
+        ],
+        "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+       }
+      ],
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "7",
+  "title": "Rejection",
+  "runtime": "rt",
+  "notices": 0,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [
+   "reject"
+  ],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "Notice not sent: Approval denied by default: not now",
+  "told": [
+   "Approval denied by default: not now"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "reject",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "7",
+  "title": "Rejection",
+  "runtime": "lg",
+  "notices": 0,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [
+   "reject"
+  ],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "Notice not sent: not now",
+  "told": [
+   "not now"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "reject",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "7",
+  "title": "Rejection",
+  "runtime": "st",
+  "notices": 0,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [
+   "reject"
+  ],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "Notice not sent: CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}",
+  "told": [
+   "CONFIRMATION_FAILED: Approve \"send_notice\"?\n  Input: {\"to\": \"vendor\"}"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "reject",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "8r",
+  "title": "No approval gate, killed after its side effect, model policy retry",
+  "runtime": "rt",
+  "notices": 1,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [
+   "resolve(sent)"
+  ],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "sent"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {
+     "KILL": "after_effect"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "resolve",
+    "env": {
+     "RESOLUTION": "sent"
+    },
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "8r",
+  "title": "No approval gate, killed after its side effect, model policy retry",
+  "runtime": "lg",
+  "notices": 2,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "sent"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {
+     "KILL": "after_effect"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "8r",
+  "title": "No approval gate, killed after its side effect, model policy retry",
+  "runtime": "st",
+  "notices": 2,
+  "model_calls": 4,
+  "redone": 0,
+  "person": [],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "Tool was interrupted.",
+   "sent"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {
+     "KILL": "after_effect"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "8s",
+  "title": "No approval gate, killed after its side effect, model policy stop",
+  "runtime": "rt",
+  "notices": 1,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [
+   "resolve(sent)"
+  ],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "sent"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {
+     "KILL": "after_effect"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   },
+   {
+    "phase": "resolve",
+    "env": {
+     "RESOLUTION": "sent"
+    },
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "8s",
+  "title": "No approval gate, killed after its side effect, model policy stop",
+  "runtime": "lg",
+  "notices": 2,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "done",
+  "told": [
+   "sent"
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {
+     "KILL": "after_effect"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ },
+ {
+  "case": "8s",
+  "title": "No approval gate, killed after its side effect, model policy stop",
+  "runtime": "st",
+  "notices": 1,
+  "model_calls": 3,
+  "redone": 0,
+  "person": [],
+  "refused_prompt": false,
+  "status": "finished",
+  "final": "Notice not sent: Tool was interrupted.",
+  "told": [
+   "Tool was interrupted."
+  ],
+  "steps": [
+   {
+    "phase": "start",
+    "env": {
+     "KILL": "after_effect"
+    },
+    "exit": -9,
+    "error": null
+   },
+   {
+    "phase": "resume",
+    "env": {},
+    "exit": 0,
+    "error": null
+   }
+  ]
+ }
+]

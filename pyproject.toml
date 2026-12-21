@@ -1,0 +1,63 @@
+[project]
+name = "agent-evals"
+version = "0.1.0"
+description = "An eval harness for agent runtimes: contract extraction, cross-contract questions and interrupted-run cases over a synthetic corpus, run against tether, Strands and LangGraph."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    # The tether runtime is a system under test, and the reference systems (gold, full,
+    # rag) call the model through it, so it is required.
+    "tether",
+    "anthropic>=0.120.2",
+    "openai>=2.51.0",
+    "opentelemetry-sdk>=1.45.2",
+    "pydantic>=2.13.4",
+]
+
+[project.optional-dependencies]
+strands = ["strands-agents[openai]>=1.64.0"]
+langgraph = [
+    "langchain>=1.3.14",
+    "langchain-anthropic>=1.5.3",
+    "langchain-openai>=1.7.4",
+    "langgraph>=1.2.10",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/evals", "src/corpus"]
+
+[tool.uv.sources]
+tether = { git = "https://github.com/tramm/tether", tag = "v0.1.0" }
+
+[tool.pyright]
+include = ["src", "tests", "examples"]
+typeCheckingMode = "strict"
+[[tool.pyright.executionEnvironments]]
+root = "tests"
+extraPaths = [".", "src", "tests/support"]
+reportMissingParameterType = "none"
+reportUnknownParameterType = "none"
+reportUnknownMemberType = "none"
+reportUnusedFunction = "none"
+
+[tool.pytest.ini_options]
+# The examples and the copied runtime test helpers are not part of the package.
+pythonpath = [".", "tests/support"]
+markers=[
+    "slow: needs explicit api calls across network",
+]
+
+[dependency-groups]
+dev = [
+    "agent-evals[strands,langgraph]",
+    "ipython>=9.15.0",
+    "pyright>=1.1.411",
+    "pytest>=9.1.1",
+    "ruff>=0.16.7",
+]

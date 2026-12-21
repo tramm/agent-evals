@@ -1,0 +1,9 @@
+[
+  {
+    "case_id": "case_1",
+    "trial": 0,
+    "system_id": "agent",
+    "output": "{\"effective_date\":{\"value\":\"2025-08-11\",\"section\":\"Clause 1 \u2013 Tenure of the Agreement\"},\"end_date\":{\"value\":\"2026-08-10\",\"section\":\"Clause 1 \u2013 Tenure of the Agreement\"},\"term_months\":{\"value\":12,\"section\":\"Clause 1 \u2013 Tenure of the Agreement\"},\"invoice_day_of_month\":{\"value\":5,\"section\":\"Clause 4(b) \u2013 Consideration & Payments\"},\"payment_terms_days\":{\"value\":45,\"section\":\"Clause 4(d) \u2013 Consideration & Payments\"},\"termination_notice_days\":{\"value\":30,\"section\":\"Clause 12(i) \u2013 Termination (stated as one month)\"},\"material_breach_cure_days\":{\"value\":7,\"section\":\"Clause 12(ii) \u2013 Termination (7 days' notice for material breach)\"},\"auto_renewal\":{\"value\":false,\"section\":\"Clause 1 \u2013 Tenure of the Agreement (renewal only on mutually agreed terms and conditions)\"},\"service_margin_percent\":{\"value\":\"6\",\"section\":\"Annexure I \u2013 Commercials, Rate card, Service Margin\"}}",
+    "elapsed_s": 4.76865433389321
+  }
+]

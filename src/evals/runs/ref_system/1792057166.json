@@ -1,0 +1,9 @@
+[
+  {
+    "case_id": "case_1",
+    "trial": 0,
+    "system_id": "ref_system",
+    "output": "{\"effective_date\":{\"value\":\"2025-08-11\",\"section\":\"tenure of the agreement\"},\"end_date\":{\"value\":\"2026-08-10\",\"section\":\"tenure of the agreement\"},\"term_months\":{\"value\":12,\"section\":\"tenure of the agreement\"},\"invoice_day_of_month\":{\"value\":5,\"section\":\"consideration and payments\"},\"payment_terms_days\":{\"value\":45,\"section\":\"consideration and payments\"},\"termination_notice_days\":{\"value\":30,\"section\":\"Termination\"},\"material_breach_cure_days\":{\"kind\":\"not_stated\"},\"auto_renewal\":{\"value\":false,\"section\":\"tenure of the agreement\"},\"service_margin_percent\":{\"value\":\"6.0\",\"section\":\"Annexure - 1\"}}",
+    "elapsed_s": 5.83939254283905e-07
+  }
+]

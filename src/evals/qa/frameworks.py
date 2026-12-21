@@ -1,0 +1,176 @@
+"""Strands and LangGraph agents for the question set.
+
+Held equal to `qa_agent`: model, system prompt, the three contract tools (ContractTools), the
+turn cap, and the terminal tool (name, description, instruction and canonical schema, see
+framework_support). The framework is the only thing that changes. Imported lazily.
+
+Incomplete runs: provider errors (rate limits, timeouts), the turn or token cap, and a missing
+or invalid submission become `failure`; anything else propagates.
+
+Every run reports tokens, cached tokens, model calls, model time and calls per contract tool,
+as the tether runtime does, also when it did not complete.
+"""
+
+from typing import Any, Literal
+
+from ..framework_support import (
+    Submission,
+    langgraph_meter,
+    strands_measures,
+    strands_submit_tool,
+    tool_schema,
+    validate_response,
+)
+from ..providers import api_errors, langchain_model, strands_model
+from ..runtime import Measures
+from .schema import QARecord, QAResponse
+from .systems import (
+    AGENT_TOKENS,
+    AGENT_TURNS,
+    SYSTEM_PROMPT,
+    TERMINAL,
+    QAResult,
+    QASystem,
+)
+from .tools import ContractIndex, ContractTools
+
+PROMPT = f"{SYSTEM_PROMPT}\n{TERMINAL.instruction}"
+# as the tether runtime: Chat Completions with reasoning off, same per-call output cap
+MAX_CALL_TOKENS = 6000
+
+
+def result(
+    response: QAResponse | None,
+    tools: ContractTools,
+    measures: Measures,
+    failure: str | None = None,
+) -> QAResult:
+    return QAResult(
+        response,
+        list(tools.seen),
+        failure,
+        tokens=measures.tokens,
+        cached_tokens=measures.cached_tokens,
+        model_calls=measures.model_calls,
+        model_time_s=measures.model_time_s,
+        tool_calls=dict(tools.calls),
+        cache_write_tokens=measures.cache_write_tokens,
+    )
+
+
+def failure_text(error: Exception) -> str:
+    return f"{type(error).__name__}: {error}"[:500]
+
+
+def strands_system(corpus: dict[str, str]) -> QASystem:
+    from strands import (
+        Agent,
+        tool,  # pyright: ignore[reportUnknownVariableType]  (SDK typing)
+    )
+    from strands.types.exceptions import (
+        ContextWindowOverflowException,
+        MaxTokensReachedException,
+        ModelThrottledException,
+    )
+
+    expected = (
+        *api_errors(),
+        ModelThrottledException,
+        MaxTokensReachedException,
+        ContextWindowOverflowException,
+    )
+    index = ContractIndex(corpus)
+
+    def run(case: QARecord) -> QAResult:
+        tools = ContractTools(index)
+        submission = Submission(QAResponse)
+        holder: list[Any] = []
+        submit = strands_submit_tool(
+            submission,
+            TERMINAL.name,
+            TERMINAL.description,
+            on_accept=lambda: holder[0].cancel(after_current_tools=True),
+        )
+        agent = Agent(
+            model=strands_model(MAX_CALL_TOKENS),
+            tools=[
+                *(tool(fn) for fn in tools.functions(field_descriptions=False)),
+                submit,
+            ],
+            system_prompt=PROMPT,
+            callback_handler=None,  # the default handler streams to stdout
+        )
+        holder.append(agent)
+        try:
+            outcome = agent(
+                f"Question: {case.question}",
+                limits={"turns": AGENT_TURNS, "total_tokens": AGENT_TOKENS},
+            )
+        except expected as error:
+            return result(None, tools, strands_measures(agent), failure_text(error))
+        if submission.value is None:
+            reason = f"no valid submission ({submission.attempts} attempts), stop_reason={outcome.stop_reason}"
+            return result(None, tools, strands_measures(agent), reason)
+        return result(submission.value, tools, strands_measures(agent))
+
+    return QASystem("qa_strands", run)
+
+
+def langgraph_system(
+    corpus: dict[str, str], tool_choice: Literal["any", "auto"] = "any"
+) -> QASystem:
+    """`tool_choice="any"` is what LangChain's structured output (ToolStrategy) binds: the
+    model must call a tool on every turn. "auto" lets it reply without one, as the agents
+    runtime and Strands do; a reply with no tool call then ends the run without an answer."""
+    from langchain.agents import (
+        create_agent,  # pyright: ignore[reportUnknownVariableType]
+    )
+    from langchain.agents.structured_output import StructuredOutputError, ToolStrategy
+    from langgraph.errors import GraphRecursionError
+
+    expected = (*api_errors(), GraphRecursionError, StructuredOutputError)
+    index = ContractIndex(corpus)
+    model = langchain_model(MAX_CALL_TOKENS)
+    if tool_choice == "auto":
+        # create_agent binds ToolStrategy tools with tool_choice="any"; this instance's
+        # bind_tools replaces it (set on the instance, so the class stays untouched).
+        bind: Any = model.bind_tools  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
+
+        def bind_auto(tools: Any, **kwargs: Any) -> Any:
+            kwargs["tool_choice"] = "auto"
+            return bind(tools, **kwargs)
+
+        object.__setattr__(model, "bind_tools", bind_auto)
+    schema = tool_schema(QAResponse) | {
+        "title": TERMINAL.name,
+        "description": TERMINAL.description,
+    }
+
+    def run(case: QARecord) -> QAResult:
+        tools = ContractTools(index)
+        meter = langgraph_meter()
+        agent = create_agent(  # pyright: ignore[reportUnknownVariableType]
+            model,
+            tools.functions(),
+            system_prompt=PROMPT,
+            response_format=ToolStrategy[dict[str, Any]](schema),
+        )
+        try:
+            state = agent.invoke(  # pyright: ignore[reportUnknownMemberType]
+                {
+                    "messages": [
+                        {"role": "user", "content": f"Question: {case.question}"}
+                    ]
+                },
+                # one turn is a model step plus a tool step
+                config={"recursion_limit": 2 * AGENT_TURNS + 1, "callbacks": [meter]},
+            )
+        except expected as error:
+            return result(None, tools, meter.measures(), failure_text(error))
+        response = validate_response(QAResponse, state.get("structured_response"))
+        if response is None:
+            return result(None, tools, meter.measures(), "no valid structured response")
+        return result(response, tools, meter.measures())
+
+    suffix = "" if tool_choice == "any" else f"_{tool_choice}"
+    return QASystem(f"qa_langgraph{suffix}", run)

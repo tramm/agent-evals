@@ -1,0 +1,24 @@
+## TELEMETRY=batch, killed in start, after the model asks for send_notice (KILL=after_model)
+  exit=137
+    spans-start-25845.jsonl: 0 spans: []
+  then resumed in a new process:
+  exit=0
+    spans-resume-25852.jsonl: 3 spans: ['chat PolicyModel', 'request_approval send_notice', 'agent.run']
+## TELEMETRY=batch, killed in approve, mid-tool after the notice went out (KILL=after_effect)
+  start exit=0
+    spans-start-25864.jsonl: 5 spans: ['chat PolicyModel', 'execute_tool lookup', 'chat PolicyModel', 'request_approval send_notice', 'agent.run']
+  approve exit=137
+    spans-approve-25871.jsonl: 0 spans: []
+
+## TELEMETRY=simple, killed in start, after the model asks for send_notice (KILL=after_model)
+  exit=137
+    spans-start-25879.jsonl: 2 spans: ['chat PolicyModel', 'execute_tool lookup']
+  then resumed in a new process:
+  exit=0
+    spans-resume-25886.jsonl: 3 spans: ['chat PolicyModel', 'request_approval send_notice', 'agent.run']
+## TELEMETRY=simple, killed in approve, mid-tool after the notice went out (KILL=after_effect)
+  start exit=0
+    spans-start-25894.jsonl: 5 spans: ['chat PolicyModel', 'execute_tool lookup', 'chat PolicyModel', 'request_approval send_notice', 'agent.run']
+  approve exit=137
+    spans-approve-25901.jsonl: 0 spans: []
+

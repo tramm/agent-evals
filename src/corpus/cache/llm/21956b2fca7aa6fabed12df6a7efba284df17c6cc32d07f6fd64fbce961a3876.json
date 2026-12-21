@@ -1,0 +1,11 @@
+{
+  "model": "claude-opus-5-5",
+  "request_id": "req_011CgQhw7w4NmqcP3WqrBpMg",
+  "system": "You draft single clauses for Indian integrated facilities management (IFM) service agreements between a client and a service provider, in the register of Indian commercial contracts (\"This Agreement shall ...\").\n\nRules:\n- Output only the clause body: no heading, no clause number, no markdown, no commentary.\n- Refer to the parties only as \"the Client\" and \"the Service Provider\".\n- Copy every REQUIRED PHRASE into the clause exactly as written, character for character.\n- Do not state any term, date, number, duration, period, amount or obligation that is not listed. If a detail is unspecified, omit it rather than inventing it.\n- Do not number sub-clauses with digits.",
+  "prompt": "Clause: Tenure of the Agreement\n\nFacts and instructions:\n- The Agreement is effective from: \"13 April 2026\".\n- It continues for a period of: \"11 months\".\n- The term ends on: \"12 March 2027\".\n- Include the words: \"unless terminated earlier as provided in Clause 12\".\n- State that on expiry the Agreement shall automatically renew for a further period of the same duration unless either Party gives written notice of non-renewal before expiry. Do not specify any notice period.\n\nREQUIRED PHRASES (copy exactly):\n- 13 April 2026\n- 11 months\n- 12 March 2027\n- unless terminated earlier as provided in Clause 12\n\nLayout: sub-clauses labelled (a), (b), (c).",
+  "text": "(a) This Agreement shall come into force and be effective from 13 April 2026 and shall, unless terminated earlier as provided in Clause 12, continue in force for a period of 11 months, ending on 12 March 2027 (the \"Term\").\n\n(b) On the expiry of the Term, this Agreement shall automatically renew for a further period of the same duration, on the same terms and conditions as set out herein.\n\n(c) The automatic renewal under sub-clause (b) shall not take effect if either the Client or the Service Provider gives written notice of non-renewal to the other before the expiry of the Term. In that case, this Agreement shall stand expired at the end of the Term.",
+  "usage": {
+    "input": 472,
+    "output": 470
+  }
+}
