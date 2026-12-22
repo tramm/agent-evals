@@ -191,6 +191,7 @@ def test_answer_schemas_have_no_titles_and_a_date_format() -> None:
     import json
 
     from tether import ToolRegistry
+
     from evals.framework_support import tool_schema
     from evals.scalars.schema import ScalarTerms
 

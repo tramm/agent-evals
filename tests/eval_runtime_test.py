@@ -7,9 +7,9 @@ from typing import Any
 
 import pytest
 from builders import make_done_result, make_result, make_result_only_client, make_usage
-
 from tether import AgentConfig, StopReason, ToolRegistry
 from tether.event_repo import FileEventRepository
+
 from evals import runtime
 from evals.qa.run import QARunRecord, load_records
 from evals.qa.schema import NotFound, QAResponse
@@ -193,6 +193,7 @@ def test_cost_block_shows_dashes_for_older_records():
 
 def test_eval_provider_defaults_to_openai_and_builds_matching_models(monkeypatch: pytest.MonkeyPatch):
     from tether import AnthropicModel, CompletionsModel
+
     from evals.providers import eval_provider, runtime_model
 
     monkeypatch.delenv("EVAL_PROVIDER", raising=False)

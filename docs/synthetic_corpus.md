@@ -14,14 +14,26 @@ _Written 2026-09-02. Added to the project 2026-10-15 with the "Wiring" section; 
 - **Cross-document cluster (2026-11-03):** `sample_cluster(base)` gives docs base..base+2 with shared parties: the original agreement (`superseded`), a renewal starting the day after it ends (`live`), and that renewal plus Amendment No. 1 (`amended`, `conflict`). Each document is labelled on its own text; which one is in force is a question for the retrieval tier.
 - **Open: definition dependency is 2 of 8 documents** (spec 2.3). Only `xref` documents carry a fact through Definitions. Raising it to 8 means routing payment days through "Credit Period" in 6 more documents (tagging them `xref`) and regenerating their Consideration clauses. Deferred to a decision: it matters for the retrieval tier, not the scalar suite.
 
-## Results: first agent run (2026-11-05)
+## Results (2026-11-26, `gpt-5.6-luna`)
 
-Corpus complete: 25 documents, 12 dev / 13 test, in `src/evals/synthetic/`. Agent `gpt-5.6`, 3 trials each, no tuning on either split. Re-score without model calls: `python -m evals.run scalars --report src/evals/runs/agent/1793800834.jsonl --golden src/evals/synthetic/golden.jsonl`.
+Corpus complete: 25 documents, 12 dev / 13 test, in `src/evals/synthetic/`. 3 trials each, no tuning on either split. Strict accuracy (value and citation), over completed runs / over all runs:
 
-- Strict accuracy 0.985 (dev 0.988, test 0.983); reference 1.000; null floor 0.027. On a real IFM agreement, not published: 0.889.
-- All 10 failures on the corpus are `hallucinated`: breach notice reported as a cure period (ifm-0003, ifm-0028, every trial, and the real agreement every trial), end date computed from start + term (ifm-0008, every trial), renewal silence read as `false` (ifm-0022, 1 of 3 trials).
+| System | Accuracy | Dev | Test |
+|---|---|---|---|
+| tether (`agent`) | 0.981 / 0.981 | 0.981 | 0.980 |
+| Strands | 0.982 / 0.982 | | |
+| LangGraph | 0.979 / 0.953 | | |
+| `reference` (the golden answers) | 1.000 | | |
+| `null` (everything "not stated") | 0.027 | | |
+
+- tether's 13 wrong fields of 675 fall in five documents, and the other two runtimes fail the same ones:
+  - a breach notice reported as a cure period (ifm-0003, ifm-0028, every trial);
+  - an effective or end date that is not stated, computed instead (ifm-0008, ifm-0027, every trial);
+  - a payment term under a conflicting annexure (ifm-0012, one trial).
 - The agent's prompt states the citation format only. It does not define any field, so these failures measure the labelling rules in 2.2 against an undefined field name.
 - Limits: several tags rest on one document, and trials of one document are not independent. A prompt change should be judged on dev only.
+
+Re-score without model calls: `uv run python -m evals.run scalars --report src/evals/runs/agent@gpt-5.6-luna/1795693602-40485.jsonl` (Strands: `strands@gpt-5.6-luna/1795693788-40921.jsonl`; LangGraph: `langgraph@gpt-5.6-luna/1795693945-41267.jsonl`).
 
 ## 0. Wiring to the eval harness (added 2026-10-15)
 

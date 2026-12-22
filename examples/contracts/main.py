@@ -3,7 +3,6 @@ from pathlib import Path
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field
-
 from tether import (
     Agent,
     AgentApp,

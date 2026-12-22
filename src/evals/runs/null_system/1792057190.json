@@ -1,9 +1,0 @@
-[
-  {
-    "case_id": "case_1",
-    "trial": 0,
-    "system_id": "null_system",
-    "output": "{\"effective_date\":{\"kind\":\"not_stated\"},\"end_date\":{\"kind\":\"not_stated\"},\"term_months\":{\"kind\":\"not_stated\"},\"invoice_day_of_month\":{\"kind\":\"not_stated\"},\"payment_terms_days\":{\"kind\":\"not_stated\"},\"termination_notice_days\":{\"kind\":\"not_stated\"},\"material_breach_cure_days\":{\"kind\":\"not_stated\"},\"auto_renewal\":{\"kind\":\"not_stated\"},\"service_margin_percent\":{\"kind\":\"not_stated\"}}",
-    "elapsed_s": 4.2458996176719666e-05
-  }
-]

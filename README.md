@@ -74,24 +74,29 @@ and thinking off, which keeps the request equal to the Luna runs:
 | | tether | Strands | LangGraph, forced | LangGraph, unforced |
 |---|---|---|---|---|
 | Accuracy, completed runs | 0.902 | 0.941 | 0.886 | 0.941 |
+| Accuracy, all runs | 0.902 | 0.941 | 0.765 | 0.941 |
 | Runs with no answer | 0 | 0 | 7 | 0 |
 | Model calls per run | 3.5 | 3.5 | 4.8 | 3.7 |
 
-**Scalars** (2026-11-26, 3 trials): tether 0.981, Strands 0.982, LangGraph 0.979.
+**Scalars** (2026-11-26, 3 trials), accuracy over completed runs / all runs (an incomplete
+run counted wrong): tether 0.981 / 0.981, Strands 0.982 / 0.982, LangGraph 0.979 / 0.953.
 On one real agreement that is not in this repository, all three scored 0.889,
 missing the same field.
 
-**Fault cases** (2026-11-30, scripted models, pinned versions):
+**Fault cases** (2026-11-30, scripted models, pinned versions, one Mac):
 
 | Case | tether | LangGraph | Strands |
 |---|---|---|---|
 | Approved notice killed after it was sent | 1 sent; a person says what happened | 2 sent | 2 sent; approval given again |
 | Killed before it was sent | 1; a person says "it did not run" and the same call runs | 1 | 1; approval given again |
 | Approval recorded, tool not started | 1; nothing asked | 1 | 1; approval given again |
-| Approve and reject at once (20 races) | one answer recorded, 20 of 20 | both taken, 20 of 20; sent and reported as not sent in 17 | both taken, 20 of 20; sent and reported as not sent in 20 |
+| Approve and reject at once (20 races) | one answer recorded, 20 of 20 | both taken, 20 of 20; the rejecting caller told "not sent" while the notice went out in 18 | both taken, 20 of 20; the rejecting caller told "not sent" while the notice went out in 20 |
 
-Both frameworks' behaviours are documented, not bugs. All eight cases, what the model
-was told in each, and the limits: `docs/fault_injection.md`.
+The race counts are that run's, on that machine: the split between outcomes depends on
+timing and has varied between machines. With both answers taken, which ending the run's
+stored record keeps is being re-measured and is not reported here. Both frameworks' behaviours are documented, not
+bugs. All eight cases, what the model was told in each, and the limits:
+`docs/fault_injection.md`.
 
 **Runtime cost** (2026-11-30, telemetry on): tether's own time per run was 6.1 ms at
 the median, 0.10% of a 5.55 s run (macOS, so not portable).
@@ -108,14 +113,12 @@ rescored from these with `--report`, with no model calls.
 | LangGraph unforced, 5 trials | 2026-12-01, `gpt-5.6-luna` | `qa_langgraph_auto@gpt-5.6-luna/1796116662-45914.jsonl` |
 | On Claude | 2026-11-30 and 12-01, `claude-haiku-5-5` | `qa_agent@claude-haiku-5-5/1796042835-40199.jsonl`, `qa_strands@…/1796042898-40350.jsonl`, `qa_langgraph@…/1796042963-40467.jsonl`, `qa_langgraph_auto@…/1796109368-42340.jsonl` |
 | Scalars, 3 trials | 2026-11-26, `gpt-5.6-luna` | `agent@gpt-5.6-luna/1795693602-40485.jsonl`, `strands@…/1795693788-40921.jsonl`, `langgraph@…/1795693945-41267.jsonl` |
+| Forced tool choice sent unforced (tether's last turn, 3 turns) | 2026-11-30, `claude-haiku-5-5` | `qa_agent@claude-haiku-5-5+no-forcing+turns3/1796043195-41096.jsonl` |
 | Fault cases | 2026-11-30 | `docs/faults/results_2026-11-30.json` |
 | Runtime cost | 2026-11-30, `gpt-5.6-luna` | `qa_agent@gpt-5.6-luna/1796036051-26221.jsonl`; spans and metrics in `docs/telemetry/` |
-| Earlier runs | 2026-11-10 to 11-26 | the rest of `src/evals/runs/`, kept as history |
 
-The one result with no record here is the 0.889 on a real agreement, which is not
-published. Some run folders carry a commit id in their name (for example
-`agent@gpt-5.6-luna-e72f529`): those ids are from the unpublished history of this
-work and cannot be checked out.
+These are the only records in `src/evals/runs/`. The one result with no record here is
+the 0.889 on a real agreement, which is not published.
 
 ## Running it
 
@@ -133,7 +136,7 @@ uv run python -m evals.run scalars --report src/evals/runs/agent@gpt-5.6-luna/17
 EVAL_MODEL=gpt-5.6-luna uv run python -m evals.qa.run --system agent --trials 5
 EVAL_PROVIDER=anthropic EVAL_MODEL=claude-haiku-5-5 EVAL_THINKING=disabled uv run python -m evals.qa.run --system strands
 
-# the fault cases: scripted models, no API calls, about 4 minutes
+# the fault cases: scripted models, no API calls, 4 to 8 minutes depending on the machine
 scripts/faults/run_smoke.sh
 ```
 

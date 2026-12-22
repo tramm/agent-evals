@@ -149,6 +149,17 @@ def run_case(case: str, runtime: str) -> dict[str, Any]:
     return {"case": case, "title": title, **measure(runtime, work, steps)}
 
 
+def race_outcome(racers: list[dict[str, Any]], measured: dict[str, Any]) -> dict[str, Any]:
+    """One race's row in the case 6 table. `measured` carries the end state from a
+    fresh read of the run after both racers exited, never a racer's own summary."""
+    # Tether says whether it recorded the answer; the frameworks raise or return.
+    accepted = [s["phase"] for s in racers if s["exit"] == 0 and all(
+        line.get("answer", "granted") in ("granted", "denied") for line in s["lines"])]
+    failed = [f'{s["phase"]} exit {s["exit"]}' for s in racers if s["exit"] != 0]
+    return {"accepted": sorted(accepted), "failed": failed, "notices": measured["notices"],
+            "final": measured["final"], "told": measured["told"]}
+
+
 def run_case6(runtime: str, reps: int) -> dict[str, Any]:
     """Approve and reject released at the same instant; POLICY=stop."""
     env = {"POLICY": "stop"}
@@ -168,13 +179,12 @@ def run_case6(runtime: str, reps: int) -> dict[str, Any]:
         racers = steps[1:]
         continue_run(runtime, work, env, steps)
         m = measure(runtime, work, steps)
-        # Tether says whether it recorded the answer; the frameworks raise or return.
-        accepted = [s["phase"] for s in racers if s["exit"] == 0 and all(
-            line.get("answer", "granted") in ("granted", "denied") for line in s["lines"])]
-        failed = [f'{s["phase"]} exit {s["exit"]}' for s in racers if s["exit"] != 0]
-        key = json.dumps({"accepted": sorted(accepted), "failed": failed, "notices": m["notices"],
-                          "final": m["final"], "told": m["told"]})
-        outcomes[key] += 1
+        # The end state is read once, after both racers have exited (and the runner
+        # finished the run): the last step's summary can be the losing racer's
+        # snapshot of a run still in flight. The same rule for all three runtimes.
+        fresh = run_phase(runtime, "summary", work, env)["summary"] or {}
+        m = {**m, "status": fresh.get("status"), "final": fresh.get("final")}
+        outcomes[json.dumps(race_outcome(racers, m))] += 1
         runs.append({"rep": rep, **m, "racers": [{k: s[k] for k in ("phase", "exit", "lines", "error")} for s in racers]})
     return {"case": "6", "title": CASE6, "runtime": runtime, "reps": reps,
             "outcomes": [{"count": n, **json.loads(k)} for k, n in outcomes.most_common()], "runs": runs}

@@ -1,4 +1,4 @@
-"""Fault injection on the tether runtime (tramm/agents): look up a term, send a
+"""Fault injection on the tether runtime (tramm/tether): look up a term, send a
 notice (approval required, not idempotent), finish.
 
 Phases (each a separate process):
@@ -39,7 +39,6 @@ from faults_common import (
     work_dir,
 )
 from pydantic import Field
-
 from tether import AgentApp
 from tether.agent import Agent
 from tether.approval_service import ApprovalService, ApproveAction

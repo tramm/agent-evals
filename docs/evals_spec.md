@@ -368,18 +368,13 @@ Deterministic parts get tests; model parts get evals. No test calls a model.
 | `tests/frameworks_test.py` | Strands and LangGraph end to end against scripted fake models: search and submit, the canonical schema, reject then accept, no submission is incomplete, extraction on both |
 | `tests/qa_test.py`, `tests/corpus/` | the question set and the corpus generator |
 
-## 12. Results so far
+## 12. Results
 
-- **Synthetic corpus, `agent` on `gpt-5.6`, 3 trials (2026-11-05):** strict
-  accuracy 0.985 (dev 0.988, test 0.983); reference 1.000, null 0.027;
-  0.889 on one real agreement that is not in this repository. All 10 failures are `hallucinated`: a breach notice
-  reported as a cure period, an end date computed from start and term,
-  silence read as "no renewal".
-  (`docs/synthetic_corpus.md`, "Results".)
-- **Frameworks (2026-11-10):** `agent` 0.987, `strands` 0.985, `langgraph`
-  0.985 on the corpus; 0.889 each on the real agreement; the same fields fail.
-  (`docs/qa_suite.md` §6.)
-- **State machine regression on `gpt-5.6-luna` (2026-11-11):** 0.980 on the
-  old loop, 0.981 on the state machine, with the old loop's 2 incomplete runs
-  recovered. (Records: the `*@gpt-5.6-luna-e72f529/` folders, old loop;
-  `agent@gpt-5.6-luna/1794398026-synthetic.jsonl` and `qa_*@gpt-5.6-luna/1794398312.jsonl`, new.)
+The current results, all on `gpt-5.6-luna` and the current corpus, each rescored from its records with `--report`:
+
+- **Scalars (2026-11-26, 3 trials):** tether 0.981 / 0.981, Strands 0.982 / 0.982,
+  LangGraph 0.979 / 0.953 (completed runs / all runs); reference 1.000, null 0.027.
+  The three fail the same fields (`docs/synthetic_corpus.md`, "Results").
+- **Question set (2026-11-26, 5 trials):** `docs/qa_suite.md` §6.
+
+The records and how to rescore them: the README, "Where the numbers come from".

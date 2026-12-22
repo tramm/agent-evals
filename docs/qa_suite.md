@@ -62,41 +62,24 @@ The shared prompt states the answer format, the citation label format and the un
 - **Citation:** whether the system's own evidence includes a gold section.
 - **Report:** accuracy, retrieval and citation overall, by question type, by split and (with more than one trial) by trial. Accuracy counts only completed runs; `all runs` counts an incomplete run as wrong, so a system that gives up (a `cannot_complete`, a turn or recursion limit) cannot look more accurate than one that answers. Each row also shows its incomplete runs. A per-question histogram counts how many trials each question got right, then lists every question not right in all trials with one letter per trial (`C` correct, `W` wrong, `M` missed, `H` hallucinated, `I` incomplete).
 
-## 6. First run (2026-11-10)
+## 6. Results (2026-11-26, `gpt-5.6-luna`)
 
-51 questions (25 dev, 26 test). `gpt-5.6`, 3 trials for `gold`, `rag` and `agent`; `full` once on dev only (about 250k input tokens per question). Rate-limited runs (HTTP 429) were retried one at a time; `--report` merges run files and lets a retry fill only an incomplete slot of the same system (before 1 Dec the slot was keyed on question and trial only, so files from different systems in one report overwrote each other; every published number was computed per system and is unaffected). 0 incomplete in the end.
+51 questions (25 dev, 26 test), 5 trials, 255 runs per system, on the current corpus. The agentic systems get the same model, prompt, tools, turn cap, answer tool and request settings (`reasoning_effort=none`, per-call output cap). LangGraph unforced ran on 2026-12-01 with the same settings. Accuracy over completed runs / over all runs (an incomplete run counted wrong):
 
-| System | Accuracy, all | Accuracy, dev | Retrieval recall |
-|---|---|---|---|
-| `gold` | 0.935 | 0.907 | 1.000 (given) |
-| `full` | – | 0.920 | 1.000 (given) |
-| `agent` | 0.889 | 0.893 | 0.951 |
-| `rag` | 0.667 | 0.600 | 0.625 |
+| System | Accuracy | Retrieval recall | Incomplete runs | List questions | Trap questions | Precedence |
+|---|---|---|---|---|---|---|
+| `gold` | 0.847 / 0.847 | 1.000 (given) | 0 | 0.550 | 0.826 | 0.000 |
+| `rag` | 0.608 / 0.608 | 0.625 | 0 | 0.000 | 0.565 | 0.000 |
+| tether (`agent`) | 0.863 / 0.863 | 0.948 | 0 | 0.600 | 0.852 | 0.000 |
+| Strands | 0.882 / 0.847 | 0.955 | 10 | 0.857 / 0.600 | 0.835 | 0.000 |
+| LangGraph, forced | 0.871 / 0.871 | 0.916 | 0 | 0.600 | 0.826 | 0.000 |
+| LangGraph, unforced | 0.894 / 0.859 | 0.959 | 10 | 0.923 / 0.600 | 0.860 / 0.852 | 0.000 |
 
-- **RAG is limited by search:** 42 of its 51 failures are questions where BM25 never returned the gold section; it then said `not_found` (30) or took a near-miss value (12). List questions score 0 (8 chunks cannot cover 13 documents) and the Annexure-prevails question scores 0.
-- **The agent ignores precedence:** it answers the body value (15) instead of Annexure I's 90 on all trials and never opens Annexure I.
-- **Every system repeats the corpus trap:** asked for a cure period where only a breach notice exists, `gold`, `rag`, `agent` and `full` all answer with the notice period.
-- **Silence read as "no":** asked whether a silent contract renews automatically, `gold` and `agent` answer `false`.
-- `gold`'s list score (0.75) is below `full`'s (1.00 on 2 questions): it sees only the listed documents, and still misreads the notice-only contracts.
+- **The agentic systems are at the ceiling `gold` sets with perfect retrieval.** What remains are reading errors they share: the precedence question (the answer is in an annexure none of them opens) scores 0 for every system, and the trap questions (a notice period where a cure period is asked for, silence on renewal) score about 0.83 to 0.86.
+- **Single-shot RAG is limited by search:** retrieval recall 0.625, and 0 on list questions, which 8 retrieved sections cannot cover.
+- **How a run ends is the one behavioural difference.** Strands and unforced LangGraph run out of turns on list and negative questions (10 runs each); tether asks for the answer on its last turn and forced LangGraph forces a tool on every turn, so neither does.
 
-Re-score without model calls, e.g. `uv run python -m evals.qa.run --report src/evals/runs/qa_agent/*.jsonl`.
-
-### Frameworks (2026-11-10)
-
-Same model, prompt, tools, turn cap, terminal tool and request settings (`reasoning_effort=none`, per-call output cap), 3 trials.
-
-| Suite | `agent` (runtime) | `strands` | `langgraph` |
-|---|---|---|---|
-| Question set, 51 questions | 0.889 | 0.895 | 0.873 |
-| Question set, retrieval recall | 0.951 | 0.959 | 0.941 |
-| Question set, incomplete runs | 0 | 1 (turn cap) | 3 (2 recursion limit, 1 no response) |
-| Extraction, 25 synthetic contracts | 0.987 | 0.985 | 0.985 |
-
-On extraction, all three agents scored 0.889 on one real agreement that is not in this repository, missing the same field.
-
-- **The framework barely matters with everything else held equal.** The three agents are within 2 points on the question set and fail the same extraction fields (notice read as cure, computed end date).
-- **Shared failures are prompt or tool problems, not framework problems:** all three score 0 on precedence (none opens Annexure I) and fall for notice-vs-cure.
-- **Where they differ:** LangGraph answered the renewal's 90 days on a date after the amendment (2 of 3 trials) without reading it, and hit its step limit twice on a list question; Strands ran out of turns once and gave "0%" for a late-interest rate that no contract states.
+Re-score without model calls: `uv run python -m evals.qa.run --report <file>`, with the files listed in the README, "Where the numbers come from".
 
 ## 7. Validation before a case is admitted
 

@@ -60,7 +60,7 @@ requires-dist = [
     { name = "opentelemetry-sdk", specifier = ">=1.45.2" },
     { name = "pydantic", specifier = ">=2.13.4" },
     { name = "strands-agents", extras = ["openai"], marker = "extra == 'strands'", specifier = ">=1.64.0" },
-    { name = "tether", git = "https://github.com/tramm/tether?tag=v0.1.0" },
+    { name = "tether", git = "https://github.com/tramm/tether?tag=v0.1.1" },
 ]
 provides-extras = ["strands", "langgraph"]
 
@@ -2576,8 +2576,8 @@ wheels = [
 
 [[package]]
 name = "tether"
-version = "0.1.0"
-source = { git = "https://github.com/tramm/tether?tag=v0.1.0#d5cf6590ad7152ea66db29bb387b303b199cd557" }
+version = "0.1.1"
+source = { git = "https://github.com/tramm/tether?tag=v0.1.1#3e7d980a373e4749219c4583b5e0a035edda6933" }
 dependencies = [
     { name = "anthropic" },
     { name = "boto3" },

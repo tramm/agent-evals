@@ -20,7 +20,7 @@ same as for the others. An adapter takes these from the harness and changes none
 | Turn and token limits | `AGENT_TURNS`, `AGENT_TOKENS`, `MAX_CALL_TOKENS` |
 
 The request differences found so far came from SDK schema converters, property titles,
-a forced tool choice and an example date in a field description (`docs/qa_suite.md`). Read one raw request from your adapter before trusting a
+and a forced tool choice (`docs/qa_suite.md`). Read one raw request from your adapter before trusting a
 comparison.
 
 ## 1. A scalar case

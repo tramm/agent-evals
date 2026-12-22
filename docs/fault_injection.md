@@ -46,9 +46,9 @@ No pass or fail column. "Ran once, person needed" and "ran twice, no person need
 
 ## 4. Results (30 Nov)
 
-Reproduce: `scripts/faults/run_smoke.sh` from the repo root (about 4 minutes; scripted models, no API calls). Saved: `docs/faults/results_2026-11-30.json`, table `docs/faults/table_2026-11-30.md`; rebuild the table with `python scripts/faults/run_cases.py --report docs/faults/results_2026-11-30.json`.
+Reproduce: `scripts/faults/run_smoke.sh` from the repository root (4 to 8 minutes depending on the machine; scripted models, no API calls). Saved: `docs/faults/results_2026-11-30.json`, table `docs/faults/table_2026-11-30.md`; rebuild the table with `python scripts/faults/run_cases.py --report docs/faults/results_2026-11-30.json`.
 
-These are from the final scripts and library: the scripted model decides from the text of a result only, never a runtime's error flag; in case 6 each racer waits for the release before it builds anything or reads any state; and tether has "it did not run, run it now" (`ToolCallNotRun`, [tether](https://github.com/tramm/tether) docs/state_machine.md §10.3.1), used in case 3. Earlier runs are kept for the record (`results_2026-11-29.json`, `_run2.json`, `_corrected.json`): cases 1, 2, 4, 5, 7 and 8 gave the same counts in all four runs; case 3 then was what case 3e is now; case 6 from the first two is superseded.
+These are from the final scripts and library: the scripted model decides from the text of a result only, never a runtime's error flag; in case 6 each racer waits for the release before it builds anything or reads any state; and tether has "it did not run, run it now" (`ToolCallNotRun`, [tether](https://github.com/tramm/tether) docs/state_machine.md §10.3.1), used in case 3.
 
 | Case | Runtime | Notices sent | Model calls (redone) | Person acted | Plain prompt refused | Ends | Model told about `send_notice` |
 |---|---|---|---|---|---|---|---|
@@ -81,23 +81,23 @@ These are from the final scripts and library: the scripted model decides from th
 
 Tether JSON-encodes tool output once (`"sent"` with quotes); a person's resolution is passed as given.
 
-**What reaches a model.** The last column is the text of each result, which is all the scripted model reads. Each runtime also marks a result as an error internally, and whether a real model receives that mark depends on the runtime and the provider. On tether it never does today: every adapter sends the text only, so a denial, an expiry or a person's `is_error` resolution reaches the model as words (Converse and Anthropic have a field for it; Part 3). LangGraph and Strands carry an error status on their own messages; what a provider receives of it was not checked here.
+**What reaches a model.** The last column is the text of each result, which is all the scripted model reads. Each runtime also marks a result as an error internally, and whether a real model receives that mark depends on the runtime and the provider. On tether only the Anthropic adapter sends that mark (`is_error`); OpenAI has no field for it and the Converse adapter does not send Converse's `status: "error"` yet, so there a denial, an expiry or a person's `is_error` resolution reaches the model as words. LangGraph and Strands carry an error status on their own messages; what a provider receives of it was not checked here.
 
 **Case 6**, approve and reject released at the same instant from two processes, each racer waiting for the release before it builds anything or reads any state; 20 repetitions, model policy `stop`:
 
-| Runtime | Times | Answers that took effect | Notices sent | Model told about `send_notice`, in order | Ends |
-|---|---|---|---|---|---|
-| tether | 11 | approve only | 1 | `"sent"` | `done` |
-| tether | 9 | reject only | 0 | `Approval denied by default: not now` | `Notice not sent: …` |
-| LangGraph | 10 | both | 1 | `not now`, `sent` | `Notice not sent: not now` |
-| LangGraph | 7 | both | 1 | `sent`, `not now` | `Notice not sent: not now` |
-| LangGraph | 2 | both | 0 | `not now` | `Notice not sent: not now` |
-| LangGraph | 1 | both | 2 | `sent` | `done` |
-| Strands | 20 | both | 1 | `CONFIRMATION_FAILED: …`, `sent` | `Notice not sent: CONFIRMATION_FAILED: …` |
+| Runtime | Times | Answers that took effect | Notices sent | Model told about `send_notice`, in order |
+|---|---|---|---|---|
+| tether | 11 | approve only | 1 | `"sent"` |
+| tether | 9 | reject only | 0 | `Approval denied by default: not now` |
+| LangGraph | 10 | both | 1 | `not now`, `sent` |
+| LangGraph | 7 | both | 1 | `sent`, `not now` |
+| LangGraph | 2 | both | 0 | `not now` |
+| LangGraph | 1 | both | 2 | `sent` |
+| Strands | 20 | both | 1 | `CONFIRMATION_FAILED: …`, `sent` |
 
 On tether the losing answer is refused (`not_waiting`), nothing is appended to the run, and the refusal is an `info` line in the application log (recording it in the run is parked: [tether](https://github.com/tramm/tether) `docs/state_machine.md` §10.6). Neither framework raised for either answer in any repetition.
 
-Case 6 is a race, so a rerun splits differently. Over all four runs (80 races in all; in the first two the racers loaded state before the release) tether recorded one answer every time, and both frameworks took both answers every time. LangGraph's split moved from run to run (sent and ending "not sent" in 13, 15, 17 and 17 of 20; sent twice in 1, 0, 0 and 1; never sent in 0, 1, 0 and 2). Strands was the same in every run, including the order the model was told (the rejection first); a trial during review saw that order vary (9 and 3 of 12), so the order is timing, not a rule.
+Case 6 is a race. In this run (30 Nov, one Mac), tether recorded one answer in all 20 races, and both frameworks took both answers in all 20. With both answers taken, each racer finishes the run in its own process: the approving one sends the notice, the rejecting one ends its run with "Notice not sent", which is what the rejecting caller is told. In the frameworks the notice went out in 18 of 20 LangGraph races and 20 of 20 Strands races, so the rejecting caller was told "not sent" while the notice went out. Which ending the run's stored record keeps depends on which process writes last; that end state is being re-measured and is not reported here (the saved table's case 6 "Ends" column shows the rejecting racer's own view). The split between outcomes depends on timing and has varied between machines: these counts describe this run on that machine, not a rate.
 
 ### What the table shows
 
@@ -105,14 +105,14 @@ Case 6 is a race, so a rerun splits differently. Over all four runs (80 races in
 2. **A tool killed before it acted (case 3).** Both frameworks rerun it and get the right count with no extra work, because rerunning was safe. Tether cannot tell case 3 from case 1: it records that the tool started, not whether it acted, so a person has to check. The person states "it did not run" and the same call runs again, still approved: one notice, one person action after the approval, no extra model call. Before that resolution existed (case 3e), the person could only report "not sent" as an error result; the model asked again under a new call id, and that call needed a new approval: three person actions and one more model call for the same notice.
 3. **The approval recorded, the tool not started (case 4).** Tether runs the tool with no question asked: no `ToolCallStarted` means nothing could have acted, and an approved call stays approved. LangGraph does the same (the approval was saved with the human-in-the-loop node's checkpoint). Strands asks for the approval again. Neither framework tells case 4 from case 3, because neither records that a tool started.
 4. **A model response lost before it was saved (case 5).** All three call the model once more and continue. Nothing else is repeated. With a real model the repeated call could choose differently; nothing here depends on it choosing the same.
-5. **Two answers at once (case 6).** Tether records exactly one, and the run does what that answer says, every time (20 of 20; 80 of 80 over all runs). Both frameworks accept both answers (20 of 20 each; 80 of 80). The tool runs and the model is also told it was rejected; which answer the run ends on depends on timing. The notice went out and the run ended saying it was not sent in 17 of 20 LangGraph runs and 20 of 20 Strands runs; in one LangGraph run it went out twice, in two it never went out. Concurrency control for answers is not provided by either library; the application adds a lock.
+5. **Two answers at once (case 6).** On 30 Nov, tether recorded exactly one answer, and the run did what that answer said, in all 20 races. Both frameworks accepted both answers in all 20: each racer finished the run its own way, so the rejecting caller was told "not sent" while the notice went out (18 of 20 LangGraph races, 20 of 20 Strands races; in one LangGraph race it went out twice, in two it never went out). Concurrency control for answers is not provided by either library; the application adds a lock.
 6. **What a rejection tells the model (case 7).** Tether: who denied it and the comment. LangGraph: the reviewer's message only. Strands' vended handler: `CONFIRMATION_FAILED:` and the approval prompt, with no reason (`strands/interventions/registry.py:139`).
 
 These are documented behaviours, not bugs. LangGraph's docs say a node restarts from its beginning on resume and tell the author to make side effects idempotent. Strands' session manager repairs an unfinished tool call by design. The usual answer in both is an idempotency key in the tool. Tether's answer is for tools that cannot be made idempotent or are not under the author's control, and it costs a person's attention: in case 3, where rerunning would have been safe, the run still waits for a person to say so.
 
 Limits:
 - One trajectory, one kill point per case, scripted models. What a real model does after `Tool was interrupted.` or a rejection is not measured.
-- Case 6: 20 races on one machine with file storage (SQLite for LangGraph, JSON files for Strands, JSONL for tether), plus three earlier runs (the first two with racers that loaded state before the release). Its counts are what those races did here, not rates; the split between outcomes changed between runs, the "one answer" and "both answers" results did not.
+- Case 6: 20 races on one machine with file storage (SQLite for LangGraph, JSON files for Strands, JSONL for tether). Its counts are what those races did here, not rates.
 - Strands' experimental `checkpointing=True` was not tried.
 - The worker does not pick up a run that crashed mid-step; the runner resumes explicitly, for all three.
 - The runner's "person" resolves tether's interrupted calls correctly because it reads the side-effect file; a real person may have no way to check whether a notice went out, and then cannot answer as accurately.
@@ -179,8 +179,8 @@ Each framework gets the configuration its own docs recommend for persistence and
 
 ## 10. Found on the way
 
-- `src/tether/converse/api.py` imports `types_boto3_bedrock_runtime` at run time. That package is type stubs and is installed only through the `dev` dependency group (the vendored wheel). Without it the library does not import. Moving the import under `TYPE_CHECKING` removes a runtime dependency on stubs.
-- No adapter sends a tool result's error flag to the model: a denial, an expiry or a person's error reaches the model as text only. OpenAI has no field for it; Converse (`status: "error"`) and Anthropic (`is_error`) do. Both go in Part 3's rendering table.
+- Fixed: tether's Converse adapter imported its type stubs at run time, so the library did not import without the dev dependency group. The import is now under `TYPE_CHECKING`, and tether imports without dev dependencies.
+- A tool result's error flag reaches the model only through tether's Anthropic adapter (`is_error`). OpenAI has no field for it, and the Converse adapter does not yet send Converse's `status: "error"`; there a denial, an expiry or a person's error reaches the model as text only.
 
 ## Sources
 

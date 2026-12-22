@@ -32,6 +32,12 @@ def _total(values: list[float]) -> str:
     return f"{int(sum(values)):,}" if values else "–"
 
 
+def _present(group: Sequence[Measured], field: str) -> list[float]:
+    """The field's values in the group, where records have them. getattr with a
+    default: cache_write_tokens is on QA records only."""
+    return [float(v) for r in group if (v := getattr(r, field, None)) is not None]
+
+
 def cost_lines(records: Sequence[Measured]) -> list[str]:
     by_system: dict[str, list[Measured]] = defaultdict(list)
     for record in records:
@@ -45,16 +51,11 @@ def cost_lines(records: Sequence[Measured]) -> list[str]:
     ]
     for system_id in sorted(by_system):
         group = by_system[system_id]
-
-        def present(field: str) -> list[float]:
-            # getattr with a default: cache_write_tokens is on QA records only
-            return [float(v) for r in group if (v := getattr(r, field, None)) is not None]
-
-        tokens = present("tokens")
+        tokens = _present(group, "tokens")
         lines.append(
             f"  {system_id:<{width}} {len(group):>5}  {_mean([r.elapsed_s for r in group]):>9}"
-            f"  {_mean(present('model_time_s')):>7}  {_mean(present('model_calls')):>5}"
-            f"  {_mean(tokens, 0):>7}  {_mean(present('cached_tokens'), 0):>7}"
-            f"  {_mean(present('cache_write_tokens'), 0):>8}  {_total(tokens):>13}"
+            f"  {_mean(_present(group, 'model_time_s')):>7}  {_mean(_present(group, 'model_calls')):>5}"
+            f"  {_mean(tokens, 0):>7}  {_mean(_present(group, 'cached_tokens'), 0):>7}"
+            f"  {_mean(_present(group, 'cache_write_tokens'), 0):>8}  {_total(tokens):>13}"
         )
     return lines

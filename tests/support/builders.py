@@ -7,7 +7,6 @@ from itertools import count
 from typing import Any
 
 from fake_client import FakeResultModel
-
 from tether import StopReason, ToolCall
 from tether.config import AgentConfig
 from tether.tool_registry import TerminalToolConfig

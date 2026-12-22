@@ -9,7 +9,7 @@ from pydantic import Field
 # The format a date answer must take, stated in the schema every framework receives.
 # Without it, Luna wrote dates as the contracts do ("15 September 2024"): rejected
 # without strict mode, and with garbled years (1509-09-15) under it
-# (found 26 Nov). No example date: with "e.g. 2025-02-16" the agent
+# (found 26 Nov). No example in the description: with "e.g. 2025-02-16" the agent
 # answered as if that were today, before an amendment dated April 2025 took effect.
 #
 # EVAL_DATE_EXAMPLE=on puts the example back, for a run that checks the finding on
