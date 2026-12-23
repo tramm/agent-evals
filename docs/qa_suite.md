@@ -121,6 +121,16 @@ In the third run `qa-026` answered `1509-09-15` twice and `qa-034` answered `162
 
 Strands leaves each union field as a bare title, and for the discriminated union keeps the `$ref`s without their definitions. LangChain inlines the alternatives and leaves the discriminator mapping pointing at definitions that are gone. This is why both frameworks are given one inlined schema (`tool_schema`). Rerun: `uv run python scripts/schema_conversion.py`; the schemas are in `docs/schema_conversion_2026-12-23.json`.
 
+### 6.2 Predictions for the tool-choice runs (written 2026-12-23, before the runs)
+
+| Run | Prediction |
+|---|---|
+| Haiku, tool required, 5 trials | Between 20 and 50 of 255 runs end with no answer (the single trial had 7 of 51) |
+| Haiku, tool choice left to the model, 5 trials | 0 to 3 of 255 end with no answer |
+| `langgraph_last`, Luna, 5 trials | 0 of 255 end with no answer; model calls and tokens within 5% of `langgraph_auto` |
+| `langgraph_last`, Haiku, 5 trials | 0 of 255 end with no answer |
+| Accuracy over all runs, `langgraph_last` against `langgraph_auto` | Higher or equal on both models. Wrong answers also rise, because a forced answer can be wrong |
+
 ## 7. Validation before a case is admitted
 
 - Every typed value is read back from its evidence section in the rendered fixture by the corpus validator's reader.
