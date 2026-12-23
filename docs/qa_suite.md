@@ -81,6 +81,46 @@ The shared prompt states the answer format, the citation label format and the un
 
 Re-score without model calls: `uv run python -m evals.qa.run --report <file>`, with the files listed in the README, "Where the numbers come from".
 
+### 6.1 Request-level findings, with their own records
+
+**Outcomes and tool calls** (`uv run python scripts/outcomes.py`, from the question records). Right, wrong and no answer per system; model calls and contract-tool calls per run; tokens not served from cache. Two readings: with a tool required on every turn, Luna called `list_contracts` in 44 of 255 runs against 231 unforced, which is the saved model call; and the runs that end with no answer are search loops (7.4 searches per run on Luna; 9.6 on Haiku 5.5 with a tool required).
+
+**Requests on the wire** (2026-12-23, no model call; `uv run python scripts/request_capture.py`, digest in `docs/request_capture_2026-12-23.json`). One question driven through a scripted stand-in for the model, to its turn limit and through an invalid answer:
+
+| | tether (`agent`) | Strands | LangGraph, forced | LangGraph, unforced |
+|---|---|---|---|---|
+| Tool choice, by turn | `auto`, then the answer tool by name on the last | not sent | `required` | `auto` |
+| Model calls at the limit of 10 | 10 | 10 | 11 | 11 |
+| Newest message on the last call | a user message ("This is your last turn…") | the tool result | the tool result | the tool result |
+| A tool's text result is sent as | a JSON string (quoted, newlines escaped) | plain text | plain text | plain text |
+| After an invalid answer | validation error returned to the model | error returned, with other wording | the run ends | the run ends |
+| Answer tool's top-level fields | `outcome`, `payload`, `reason` | `answer`, `evidence` | `answer`, `evidence` | `answer`, `evidence` |
+
+So the systems are not given byte-equal requests. Known and not yet corrected: tether encodes a string tool result as JSON; the LangGraph adapter passes a raw schema to `ToolStrategy`, so an invalid submission is accepted by LangChain and the run ends with "no valid structured response" and no retry; and the LangGraph recursion limit allows an eleventh model call.
+
+**Strict mode** (2026-11-26, tether, 25 dev questions × 3 trials). Date answers with a garbled year:
+
+| Schema titles | Strict mode | Garbled | Record |
+|---|---|---|---|
+| kept | on | 0 of 11 | `qa_agent@gpt-5.6-luna+strict+titles/1795708164-68599.jsonl` |
+| removed | off | 0 of 12 | `qa_agent@gpt-5.6-luna+not-strict-control/1795709859-72254.jsonl` |
+| removed | on | 4 of 12 | `qa_agent@gpt-5.6-luna+strict/1795709579-71713.jsonl` |
+
+In the third run `qa-026` answered `1509-09-15` twice and `qa-034` answered `1623-02-16` and `1650-02-16`; in the second run the same questions answered `2024-09-15` and `2025-02-16` in every trial. One run of each, on one model. Strict mode is off in every other run here. The folder names mark the setting; each record keeps the system id it was written with.
+
+**Schema conversion** (2026-12-23, no model call). Each SDK's own converter, given the two answer types:
+
+| Type | Converter | Properties | Untyped properties | Dangling references |
+|---|---|---|---|---|
+| `ScalarTerms` | pydantic | 9 | 0 | 0 |
+| `ScalarTerms` | Strands 1.64.0 (`convert_pydantic_to_tool_spec`) | 9 | 9 | 0 |
+| `ScalarTerms` | LangChain (`convert_to_openai_tool`, langchain-core 1.7.7) | 9 | 0 | 0 |
+| `QAResponse` | pydantic | 2 | 0 | 0 |
+| `QAResponse` | Strands 1.64.0 | 2 | 0 | 7 |
+| `QAResponse` | LangChain | 2 | 0 | 7 |
+
+Strands leaves each union field as a bare title, and for the discriminated union keeps the `$ref`s without their definitions. LangChain inlines the alternatives and leaves the discriminator mapping pointing at definitions that are gone. This is why both frameworks are given one inlined schema (`tool_schema`). Rerun: `uv run python scripts/schema_conversion.py`; the schemas are in `docs/schema_conversion_2026-12-23.json`.
+
 ## 7. Validation before a case is admitted
 
 - Every typed value is read back from its evidence section in the rendered fixture by the corpus validator's reader.

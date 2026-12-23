@@ -116,6 +116,10 @@ rescored from these with `--report`, with no model calls.
 | Forced tool choice sent unforced (tether's last turn, 3 turns) | 2026-11-30, `claude-haiku-5-5` | `qa_agent@claude-haiku-5-5+no-forcing+turns3/1796043195-41096.jsonl` |
 | Fault cases | 2026-11-30 | `docs/faults/results_2026-11-30.json` |
 | Runtime cost | 2026-11-30, `gpt-5.6-luna` | `qa_agent@gpt-5.6-luna/1796036051-26221.jsonl`; spans and metrics in `docs/telemetry/` |
+| Strict mode, 25 dev questions × 3 trials | 2026-11-26, `gpt-5.6-luna` | `qa_agent@gpt-5.6-luna+strict/1795709579-71713.jsonl` (no titles, strict), `qa_agent@gpt-5.6-luna+not-strict-control/1795709859-72254.jsonl` (no titles, not strict), `qa_agent@gpt-5.6-luna+strict+titles/1795708164-68599.jsonl` (titles, strict) |
+| Schema conversion by each SDK | 2026-12-23, no model | `docs/schema_conversion_2026-12-23.json`, from `scripts/schema_conversion.py` |
+| Requests on the wire | 2026-12-23, no model | `docs/request_capture_2026-12-23.json`, from `scripts/request_capture.py` |
+| Right, wrong and no answer; tool calls; uncached tokens | from the question records above | `scripts/outcomes.py` |
 
 These are the only records in `src/evals/runs/`. The one result with no record here is
 the 0.889 on a real agreement, which is not published.

@@ -1,0 +1,1134 @@
+{
+ "QAResponse/langchain": {
+  "additionalProperties": false,
+  "properties": {
+   "answer": {
+    "discriminator": {
+     "mapping": {
+      "date": "#/$defs/OnDate",
+      "days": "#/$defs/Days",
+      "documents": "#/$defs/Documents",
+      "months": "#/$defs/Months",
+      "not_found": "#/$defs/NotFound",
+      "percent": "#/$defs/Percent",
+      "yes_no": "#/$defs/YesNo"
+     },
+     "propertyName": "kind"
+    },
+    "oneOf": [
+     {
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "const": "days",
+        "title": "Kind",
+        "type": "string"
+       },
+       "value": {
+        "title": "Value",
+        "type": "integer"
+       }
+      },
+      "required": [
+       "kind",
+       "value"
+      ],
+      "title": "Days",
+      "type": "object"
+     },
+     {
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "const": "months",
+        "title": "Kind",
+        "type": "string"
+       },
+       "value": {
+        "title": "Value",
+        "type": "integer"
+       }
+      },
+      "required": [
+       "kind",
+       "value"
+      ],
+      "title": "Months",
+      "type": "object"
+     },
+     {
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "const": "date",
+        "title": "Kind",
+        "type": "string"
+       },
+       "value": {
+        "description": "ISO date, YYYY-MM-DD",
+        "format": "date",
+        "title": "Value",
+        "type": "string"
+       }
+      },
+      "required": [
+       "kind",
+       "value"
+      ],
+      "title": "OnDate",
+      "type": "object"
+     },
+     {
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "const": "percent",
+        "title": "Kind",
+        "type": "string"
+       },
+       "value": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "type": "string"
+         }
+        ],
+        "title": "Value"
+       }
+      },
+      "required": [
+       "kind",
+       "value"
+      ],
+      "title": "Percent",
+      "type": "object"
+     },
+     {
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "const": "yes_no",
+        "title": "Kind",
+        "type": "string"
+       },
+       "value": {
+        "title": "Value",
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "kind",
+       "value"
+      ],
+      "title": "YesNo",
+      "type": "object"
+     },
+     {
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "const": "documents",
+        "title": "Kind",
+        "type": "string"
+       },
+       "value": {
+        "description": "document ids, e.g. ifm-0007",
+        "items": {
+         "type": "string"
+        },
+        "title": "Value",
+        "type": "array"
+       }
+      },
+      "required": [
+       "kind",
+       "value"
+      ],
+      "title": "Documents",
+      "type": "object"
+     },
+     {
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "const": "not_found",
+        "title": "Kind",
+        "type": "string"
+       }
+      },
+      "required": [
+       "kind"
+      ],
+      "title": "NotFound",
+      "type": "object"
+     }
+    ]
+   },
+   "evidence": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "doc_id": {
+       "type": "string"
+      },
+      "section": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "doc_id",
+      "section"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "answer",
+   "evidence"
+  ],
+  "type": "object"
+ },
+ "QAResponse/pydantic": {
+  "$defs": {
+   "Days": {
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "const": "days",
+      "title": "Kind",
+      "type": "string"
+     },
+     "value": {
+      "title": "Value",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "kind",
+     "value"
+    ],
+    "title": "Days",
+    "type": "object"
+   },
+   "Documents": {
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "const": "documents",
+      "title": "Kind",
+      "type": "string"
+     },
+     "value": {
+      "description": "document ids, e.g. ifm-0007",
+      "items": {
+       "type": "string"
+      },
+      "title": "Value",
+      "type": "array"
+     }
+    },
+    "required": [
+     "kind",
+     "value"
+    ],
+    "title": "Documents",
+    "type": "object"
+   },
+   "Evidence": {
+    "additionalProperties": false,
+    "properties": {
+     "doc_id": {
+      "title": "Doc Id",
+      "type": "string"
+     },
+     "section": {
+      "title": "Section",
+      "type": "string"
+     }
+    },
+    "required": [
+     "doc_id",
+     "section"
+    ],
+    "title": "Evidence",
+    "type": "object"
+   },
+   "Months": {
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "const": "months",
+      "title": "Kind",
+      "type": "string"
+     },
+     "value": {
+      "title": "Value",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "kind",
+     "value"
+    ],
+    "title": "Months",
+    "type": "object"
+   },
+   "NotFound": {
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "const": "not_found",
+      "title": "Kind",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind"
+    ],
+    "title": "NotFound",
+    "type": "object"
+   },
+   "OnDate": {
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "const": "date",
+      "title": "Kind",
+      "type": "string"
+     },
+     "value": {
+      "description": "ISO date, YYYY-MM-DD",
+      "format": "date",
+      "title": "Value",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "value"
+    ],
+    "title": "OnDate",
+    "type": "object"
+   },
+   "Percent": {
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "const": "percent",
+      "title": "Kind",
+      "type": "string"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+        "type": "string"
+       }
+      ],
+      "title": "Value"
+     }
+    },
+    "required": [
+     "kind",
+     "value"
+    ],
+    "title": "Percent",
+    "type": "object"
+   },
+   "YesNo": {
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "const": "yes_no",
+      "title": "Kind",
+      "type": "string"
+     },
+     "value": {
+      "title": "Value",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "kind",
+     "value"
+    ],
+    "title": "YesNo",
+    "type": "object"
+   }
+  },
+  "additionalProperties": false,
+  "description": "What a system returns: the answer and the sections it rests on.",
+  "properties": {
+   "answer": {
+    "discriminator": {
+     "mapping": {
+      "date": "#/$defs/OnDate",
+      "days": "#/$defs/Days",
+      "documents": "#/$defs/Documents",
+      "months": "#/$defs/Months",
+      "not_found": "#/$defs/NotFound",
+      "percent": "#/$defs/Percent",
+      "yes_no": "#/$defs/YesNo"
+     },
+     "propertyName": "kind"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/$defs/Days"
+     },
+     {
+      "$ref": "#/$defs/Months"
+     },
+     {
+      "$ref": "#/$defs/OnDate"
+     },
+     {
+      "$ref": "#/$defs/Percent"
+     },
+     {
+      "$ref": "#/$defs/YesNo"
+     },
+     {
+      "$ref": "#/$defs/Documents"
+     },
+     {
+      "$ref": "#/$defs/NotFound"
+     }
+    ],
+    "title": "Answer"
+   },
+   "evidence": {
+    "items": {
+     "$ref": "#/$defs/Evidence"
+    },
+    "title": "Evidence",
+    "type": "array"
+   }
+  },
+  "required": [
+   "answer",
+   "evidence"
+  ],
+  "title": "QAResponse",
+  "type": "object"
+ },
+ "QAResponse/strands": {
+  "description": "What a system returns: the answer and the sections it rests on.",
+  "properties": {
+   "answer": {
+    "discriminator": {
+     "mapping": {
+      "date": "#/$defs/OnDate",
+      "days": "#/$defs/Days",
+      "documents": "#/$defs/Documents",
+      "months": "#/$defs/Months",
+      "not_found": "#/$defs/NotFound",
+      "percent": "#/$defs/Percent",
+      "yes_no": "#/$defs/YesNo"
+     },
+     "propertyName": "kind"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/$defs/Days"
+     },
+     {
+      "$ref": "#/$defs/Months"
+     },
+     {
+      "$ref": "#/$defs/OnDate"
+     },
+     {
+      "$ref": "#/$defs/Percent"
+     },
+     {
+      "$ref": "#/$defs/YesNo"
+     },
+     {
+      "$ref": "#/$defs/Documents"
+     },
+     {
+      "$ref": "#/$defs/NotFound"
+     }
+    ],
+    "title": "Answer"
+   },
+   "evidence": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "doc_id": {
+       "title": "Doc Id",
+       "type": "string"
+      },
+      "section": {
+       "title": "Section",
+       "type": "string"
+      }
+     },
+     "required": [
+      "doc_id",
+      "section"
+     ],
+     "title": "Evidence",
+     "type": "object"
+    },
+    "title": "Evidence",
+    "type": "array"
+   }
+  },
+  "required": [
+   "answer",
+   "evidence"
+  ],
+  "title": "QAResponse",
+  "type": "object"
+ },
+ "ScalarTerms/langchain": {
+  "properties": {
+   "auto_renewal": {
+    "anyOf": [
+     {
+      "additionalProperties": false,
+      "properties": {
+       "section": {
+        "title": "Section",
+        "type": "string"
+       },
+       "value": {
+        "title": "Value",
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "value",
+       "section"
+      ],
+      "title": "Cited[bool]",
+      "type": "object"
+     },
+     {
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "const": "not_stated",
+        "title": "Kind",
+        "type": "string"
+       }
+      },
+      "required": [
+       "kind"
+      ],
+      "title": "NotStated",
+      "type": "object"
+     }
+    ]
+   },
+   "effective_date": {
+    "anyOf": [
+     {
+      "additionalProperties": false,
+      "properties": {
+       "section": {
+        "title": "Section",
+        "type": "string"
+       },
+       "value": {
+        "description": "ISO date, YYYY-MM-DD",
+        "format": "date",
+        "title": "Value",
+        "type": "string"
+       }
+      },
+      "required": [
+       "value",
+       "section"
+      ],
+      "title": "Cited[Annotated[date, FieldInfo(annotation=NoneType, required=True, description='ISO date, YYYY-MM-DD')]]",
+      "type": "object"
+     },
+     {
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "const": "not_stated",
+        "title": "Kind",
+        "type": "string"
+       }
+      },
+      "required": [
+       "kind"
+      ],
+      "title": "NotStated",
+      "type": "object"
+     }
+    ]
+   },
+   "end_date": {
+    "anyOf": [
+     {
+      "additionalProperties": false,
+      "properties": {
+       "section": {
+        "title": "Section",
+        "type": "string"
+       },
+       "value": {
+        "description": "ISO date, YYYY-MM-DD",
+        "format": "date",
+        "title": "Value",
+        "type": "string"
+       }
+      },
+      "required": [
+       "value",
+       "section"
+      ],
+      "title": "Cited[Annotated[date, FieldInfo(annotation=NoneType, required=True, description='ISO date, YYYY-MM-DD')]]",
+      "type": "object"
+     },
+     {
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "const": "not_stated",
+        "title": "Kind",
+        "type": "string"
+       }
+      },
+      "required": [
+       "kind"
+      ],
+      "title": "NotStated",
+      "type": "object"
+     }
+    ]
+   },
+   "invoice_day_of_month": {
+    "anyOf": [
+     {
+      "additionalProperties": false,
+      "properties": {
+       "section": {
+        "title": "Section",
+        "type": "string"
+       },
+       "value": {
+        "title": "Value",
+        "type": "integer"
+       }
+      },
+      "required": [
+       "value",
+       "section"
+      ],
+      "title": "Cited[int]",
+      "type": "object"
+     },
+     {
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "const": "not_stated",
+        "title": "Kind",
+        "type": "string"
+       }
+      },
+      "required": [
+       "kind"
+      ],
+      "title": "NotStated",
+      "type": "object"
+     }
+    ]
+   },
+   "material_breach_cure_days": {
+    "anyOf": [
+     {
+      "additionalProperties": false,
+      "properties": {
+       "section": {
+        "title": "Section",
+        "type": "string"
+       },
+       "value": {
+        "title": "Value",
+        "type": "integer"
+       }
+      },
+      "required": [
+       "value",
+       "section"
+      ],
+      "title": "Cited[int]",
+      "type": "object"
+     },
+     {
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "const": "not_stated",
+        "title": "Kind",
+        "type": "string"
+       }
+      },
+      "required": [
+       "kind"
+      ],
+      "title": "NotStated",
+      "type": "object"
+     }
+    ]
+   },
+   "payment_terms_days": {
+    "anyOf": [
+     {
+      "additionalProperties": false,
+      "properties": {
+       "section": {
+        "title": "Section",
+        "type": "string"
+       },
+       "value": {
+        "title": "Value",
+        "type": "integer"
+       }
+      },
+      "required": [
+       "value",
+       "section"
+      ],
+      "title": "Cited[int]",
+      "type": "object"
+     },
+     {
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "const": "not_stated",
+        "title": "Kind",
+        "type": "string"
+       }
+      },
+      "required": [
+       "kind"
+      ],
+      "title": "NotStated",
+      "type": "object"
+     }
+    ]
+   },
+   "service_margin_percent": {
+    "anyOf": [
+     {
+      "additionalProperties": false,
+      "properties": {
+       "section": {
+        "title": "Section",
+        "type": "string"
+       },
+       "value": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "type": "string"
+         }
+        ],
+        "title": "Value"
+       }
+      },
+      "required": [
+       "value",
+       "section"
+      ],
+      "title": "Cited[Decimal]",
+      "type": "object"
+     },
+     {
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "const": "not_stated",
+        "title": "Kind",
+        "type": "string"
+       }
+      },
+      "required": [
+       "kind"
+      ],
+      "title": "NotStated",
+      "type": "object"
+     }
+    ]
+   },
+   "term_months": {
+    "anyOf": [
+     {
+      "additionalProperties": false,
+      "properties": {
+       "section": {
+        "title": "Section",
+        "type": "string"
+       },
+       "value": {
+        "title": "Value",
+        "type": "integer"
+       }
+      },
+      "required": [
+       "value",
+       "section"
+      ],
+      "title": "Cited[int]",
+      "type": "object"
+     },
+     {
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "const": "not_stated",
+        "title": "Kind",
+        "type": "string"
+       }
+      },
+      "required": [
+       "kind"
+      ],
+      "title": "NotStated",
+      "type": "object"
+     }
+    ]
+   },
+   "termination_notice_days": {
+    "anyOf": [
+     {
+      "additionalProperties": false,
+      "properties": {
+       "section": {
+        "title": "Section",
+        "type": "string"
+       },
+       "value": {
+        "title": "Value",
+        "type": "integer"
+       }
+      },
+      "required": [
+       "value",
+       "section"
+      ],
+      "title": "Cited[int]",
+      "type": "object"
+     },
+     {
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "const": "not_stated",
+        "title": "Kind",
+        "type": "string"
+       }
+      },
+      "required": [
+       "kind"
+      ],
+      "title": "NotStated",
+      "type": "object"
+     }
+    ]
+   }
+  },
+  "required": [
+   "effective_date",
+   "end_date",
+   "term_months",
+   "invoice_day_of_month",
+   "payment_terms_days",
+   "termination_notice_days",
+   "material_breach_cure_days",
+   "auto_renewal",
+   "service_margin_percent"
+  ],
+  "type": "object"
+ },
+ "ScalarTerms/pydantic": {
+  "$defs": {
+   "Cited_Annotated_date__FieldInfo_annotation_NoneType__required_True__description__ISO_date__YYYY-MM-DD____": {
+    "additionalProperties": false,
+    "properties": {
+     "section": {
+      "title": "Section",
+      "type": "string"
+     },
+     "value": {
+      "description": "ISO date, YYYY-MM-DD",
+      "format": "date",
+      "title": "Value",
+      "type": "string"
+     }
+    },
+    "required": [
+     "value",
+     "section"
+    ],
+    "title": "Cited[Annotated[date, FieldInfo(annotation=NoneType, required=True, description='ISO date, YYYY-MM-DD')]]",
+    "type": "object"
+   },
+   "Cited_Decimal_": {
+    "additionalProperties": false,
+    "properties": {
+     "section": {
+      "title": "Section",
+      "type": "string"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+        "type": "string"
+       }
+      ],
+      "title": "Value"
+     }
+    },
+    "required": [
+     "value",
+     "section"
+    ],
+    "title": "Cited[Decimal]",
+    "type": "object"
+   },
+   "Cited_bool_": {
+    "additionalProperties": false,
+    "properties": {
+     "section": {
+      "title": "Section",
+      "type": "string"
+     },
+     "value": {
+      "title": "Value",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "value",
+     "section"
+    ],
+    "title": "Cited[bool]",
+    "type": "object"
+   },
+   "Cited_int_": {
+    "additionalProperties": false,
+    "properties": {
+     "section": {
+      "title": "Section",
+      "type": "string"
+     },
+     "value": {
+      "title": "Value",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "value",
+     "section"
+    ],
+    "title": "Cited[int]",
+    "type": "object"
+   },
+   "NotStated": {
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "const": "not_stated",
+      "title": "Kind",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind"
+    ],
+    "title": "NotStated",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "auto_renewal": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/Cited_bool_"
+     },
+     {
+      "$ref": "#/$defs/NotStated"
+     }
+    ],
+    "title": "Auto Renewal"
+   },
+   "effective_date": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/Cited_Annotated_date__FieldInfo_annotation_NoneType__required_True__description__ISO_date__YYYY-MM-DD____"
+     },
+     {
+      "$ref": "#/$defs/NotStated"
+     }
+    ],
+    "title": "Effective Date"
+   },
+   "end_date": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/Cited_Annotated_date__FieldInfo_annotation_NoneType__required_True__description__ISO_date__YYYY-MM-DD____"
+     },
+     {
+      "$ref": "#/$defs/NotStated"
+     }
+    ],
+    "title": "End Date"
+   },
+   "invoice_day_of_month": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/Cited_int_"
+     },
+     {
+      "$ref": "#/$defs/NotStated"
+     }
+    ],
+    "title": "Invoice Day Of Month"
+   },
+   "material_breach_cure_days": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/Cited_int_"
+     },
+     {
+      "$ref": "#/$defs/NotStated"
+     }
+    ],
+    "title": "Material Breach Cure Days"
+   },
+   "payment_terms_days": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/Cited_int_"
+     },
+     {
+      "$ref": "#/$defs/NotStated"
+     }
+    ],
+    "title": "Payment Terms Days"
+   },
+   "service_margin_percent": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/Cited_Decimal_"
+     },
+     {
+      "$ref": "#/$defs/NotStated"
+     }
+    ],
+    "title": "Service Margin Percent"
+   },
+   "term_months": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/Cited_int_"
+     },
+     {
+      "$ref": "#/$defs/NotStated"
+     }
+    ],
+    "title": "Term Months"
+   },
+   "termination_notice_days": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/Cited_int_"
+     },
+     {
+      "$ref": "#/$defs/NotStated"
+     }
+    ],
+    "title": "Termination Notice Days"
+   }
+  },
+  "required": [
+   "effective_date",
+   "end_date",
+   "term_months",
+   "invoice_day_of_month",
+   "payment_terms_days",
+   "termination_notice_days",
+   "material_breach_cure_days",
+   "auto_renewal",
+   "service_margin_percent"
+  ],
+  "title": "ScalarTerms",
+  "type": "object"
+ },
+ "ScalarTerms/strands": {
+  "properties": {
+   "auto_renewal": {
+    "title": "Auto Renewal"
+   },
+   "effective_date": {
+    "title": "Effective Date"
+   },
+   "end_date": {
+    "title": "End Date"
+   },
+   "invoice_day_of_month": {
+    "title": "Invoice Day Of Month"
+   },
+   "material_breach_cure_days": {
+    "title": "Material Breach Cure Days"
+   },
+   "payment_terms_days": {
+    "title": "Payment Terms Days"
+   },
+   "service_margin_percent": {
+    "title": "Service Margin Percent"
+   },
+   "term_months": {
+    "title": "Term Months"
+   },
+   "termination_notice_days": {
+    "title": "Termination Notice Days"
+   }
+  },
+  "required": [
+   "effective_date",
+   "end_date",
+   "term_months",
+   "invoice_day_of_month",
+   "payment_terms_days",
+   "termination_notice_days",
+   "material_breach_cure_days",
+   "auto_renewal",
+   "service_margin_percent"
+  ],
+  "title": "ScalarTerms",
+  "type": "object"
+ },
+ "versions": {
+  "langchain": "1.3.14",
+  "langchain-core": "1.7.7",
+  "pydantic": "2.13.4",
+  "strands-agents": "1.64.0"
+ }
+}
