@@ -203,6 +203,14 @@ Strands has no "tool required on every turn" configuration in this harness. The 
 
 How `strands_last` is built: an `InvokeModelStage.Input` middleware (`strands.middleware`, public API) leaves calls 1 to 9 as Strands builds them (no tool choice sent) and, on the 10th, appends tether's notice as a user message to that call's copy of the messages and names `submit_answer`. Strands' turn limit stops the run before an 11th call. Requests on the wire: `docs/request_capture_strands_last_2026-12-24.json` (10 requests at the limit; tools, settings and calls 1 to 9 identical to `strands`; the notice word for word as tether's; after an invalid answer, unchanged from `strands`). On Anthropic the notice is a second user message after the tool results, where tether merges the two; a two-call check on Haiku accepted it.
 
+### 6.6 Prediction for tether on Haiku, 5 trials (written 2026-12-24, before the run, by Claude Code)
+
+The saved tether run on Haiku 5.5 is one trial; the LangGraph and Strands runs above are five. Written after seeing 6.3 and 6.5.
+
+| Run | Prediction |
+|---|---|
+| Haiku, `agent` (tether), 5 trials | 0 to 2 of 255 end with no answer (the single trial had 0 of 51); accuracy over all runs within 3 points of `strands_last` and `langgraph_last` on Haiku (0.933 and 0.922) |
+
 ## 7. Validation before a case is admitted
 
 - Every typed value is read back from its evidence section in the rendered fixture by the corpus validator's reader.
