@@ -176,6 +176,33 @@ How `langgraph_last` is built, and how it differs from the other two:
 | `strands_last`, Luna, 5 trials | 0 of 255 end with no answer (the saved `strands` run had 10); model calls and tokens within 10% of `strands` |
 | Accuracy over all runs, `strands_last` against `strands` | Higher or equal on Luna; within 2 runs either way on Haiku. Wrong answers rise on Luna |
 
+### 6.5 Results of the Strands runs (2026-12-24)
+
+51 questions × 5 trials each; Haiku 5.5 with `EVAL_THINKING=disabled`. Counts from `uv run python scripts/outcomes.py`. The section above is left as written before the runs.
+
+| Prediction | Result | |
+|---|---|---|
+| Haiku, `strands`: 0 to 3 of 255 with no answer | 0 of 255 | hit |
+| `strands_last`, Haiku: 0 of 255 with no answer | 0 of 255 | hit |
+| `strands_last`, Luna: 0 of 255 with no answer | 1 of 255 | miss |
+| `strands_last`, Luna: model calls and tokens within 10% of `strands` | calls 4.22 against 4.14 (+2.0%); tokens 11.2k against 11.1k (+1.7%) | hit |
+| Accuracy over all runs, `strands_last` ≥ `strands` on Luna | 0.867 against 0.847 | hit |
+| Within 2 runs either way on Haiku | 238 right against 239 | hit |
+| Wrong answers rise on Luna | 33 against 29 | hit |
+
+The Luna miss is not a run that ran out of turns: `qa-045`, trial 1, replied with text and no tool call on its 7th model call (`stop_reason=end_turn`), so the run ended before the last turn, where the rule acts. tether and `langgraph_last` end such a run the same way. All ten Luna runs and both Haiku runs that reached the 10th call answered there; the saved `strands` run had ten runs end at the turn limit.
+
+**The three policies in Strands** (right / wrong / no answer, of 255):
+
+| Policy, in Strands | Luna | Haiku 5.5 |
+|---|---|---|
+| Tool choice left to the model (`strands`) | 216 / 29 / 10 | 239 / 16 / 0 |
+| Left to the model; answer tool named on the last call (`strands_last`) | 221 / 33 / 1 | 238 / 17 / 0 |
+
+Strands has no "tool required on every turn" configuration in this harness. The Luna `strands` row is the saved run of 2026-11-26; every other cell is new. Tokens per run, same order: Luna 11.1k, 11.2k; Haiku 18.4k, 19.8k.
+
+How `strands_last` is built: an `InvokeModelStage.Input` middleware (`strands.middleware`, public API) leaves calls 1 to 9 as Strands builds them (no tool choice sent) and, on the 10th, appends tether's notice as a user message to that call's copy of the messages and names `submit_answer`. Strands' turn limit stops the run before an 11th call. Requests on the wire: `docs/request_capture_strands_last_2026-12-24.json` (10 requests at the limit; tools, settings and calls 1 to 9 identical to `strands`; the notice word for word as tether's; after an invalid answer, unchanged from `strands`). On Anthropic the notice is a second user message after the tool results, where tether merges the two; a two-call check on Haiku accepted it.
+
 ## 7. Validation before a case is admitted
 
 - Every typed value is read back from its evidence section in the rendered fixture by the corpus validator's reader.
