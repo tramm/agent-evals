@@ -27,7 +27,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, cast
 
 QUESTION = "qa-034"
-SYSTEMS = ("agent", "strands", "langgraph", "langgraph_auto", "langgraph_last")
+SYSTEMS = ("agent", "strands", "strands_last", "langgraph", "langgraph_auto", "langgraph_last")
 VALID_ANSWER: dict[str, Any] = {
     "answer": {"kind": "date", "value": "2025-02-16"},
     "evidence": [{"doc_id": "ifm-0103", "section": "Preamble"}],

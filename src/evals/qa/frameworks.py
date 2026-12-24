@@ -116,6 +116,88 @@ def strands_system(corpus: dict[str, str]) -> QASystem:
     return QASystem("qa_strands", run)
 
 
+def strands_last_turn(answer_tool: str, notice: str, turns: int = AGENT_TURNS) -> Any:
+    """tether's last-turn rule as a Strands InvokeModelStage.Input middleware (public API,
+    `strands.middleware`).
+
+    Model call n is 1 + the assistant messages so far. Calls 1 to turns-1 are left as
+    Strands builds them (no tool choice sent). Call `turns` carries `notice` as a user
+    message and names `answer_tool`. The context's messages are a per-call copy, so the
+    notice goes into that request only, as tether sends it. Strands' own turn limit stops
+    the run before a call past `turns`."""
+    from strands.middleware import InvokeModelContext
+
+    def last_turn(context: InvokeModelContext) -> InvokeModelContext:
+        call = 1 + sum(1 for m in context.messages if m.get("role") == "assistant")
+        if call != turns:
+            return context
+        return context.replace(
+            messages=[*context.messages, {"role": "user", "content": [{"text": notice}]}],
+            tool_choice={"tool": {"name": answer_tool}},
+        )
+
+    return last_turn
+
+
+def strands_last_system(corpus: dict[str, str]) -> QASystem:
+    """Strands as `qa_strands`, plus tether's last-turn rule on the 10th model call
+    (strands_last_turn). The run is strands_system's, with the middleware added."""
+    from strands import (
+        Agent,
+        tool,  # pyright: ignore[reportUnknownVariableType]  (SDK typing)
+    )
+    from strands.middleware import InvokeModelStage
+    from strands.types.exceptions import (
+        ContextWindowOverflowException,
+        MaxTokensReachedException,
+        ModelThrottledException,
+    )
+
+    expected = (
+        *api_errors(),
+        ModelThrottledException,
+        MaxTokensReachedException,
+        ContextWindowOverflowException,
+    )
+    index = ContractIndex(corpus)
+    last_turn = strands_last_turn(TERMINAL.name, TERMINAL.notice)
+
+    def run(case: QARecord) -> QAResult:
+        tools = ContractTools(index)
+        submission = Submission(QAResponse)
+        holder: list[Any] = []
+        submit = strands_submit_tool(
+            submission,
+            TERMINAL.name,
+            TERMINAL.description,
+            on_accept=lambda: holder[0].cancel(after_current_tools=True),
+        )
+        agent = Agent(
+            model=strands_model(MAX_CALL_TOKENS),
+            tools=[
+                *(tool(fn) for fn in tools.functions(field_descriptions=False)),
+                submit,
+            ],
+            system_prompt=PROMPT,
+            callback_handler=None,  # the default handler streams to stdout
+        )
+        agent.add_middleware(InvokeModelStage.Input, last_turn)
+        holder.append(agent)
+        try:
+            outcome = agent(
+                f"Question: {case.question}",
+                limits={"turns": AGENT_TURNS, "total_tokens": AGENT_TOKENS},
+            )
+        except expected as error:
+            return result(None, tools, strands_measures(agent), failure_text(error))
+        if submission.value is None:
+            reason = f"no valid submission ({submission.attempts} attempts), stop_reason={outcome.stop_reason}"
+            return result(None, tools, strands_measures(agent), reason)
+        return result(submission.value, tools, strands_measures(agent))
+
+    return QASystem("qa_strands_last", run)
+
+
 def langgraph_system(
     corpus: dict[str, str], tool_choice: Literal["any", "auto"] = "any"
 ) -> QASystem:

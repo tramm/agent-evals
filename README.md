@@ -124,6 +124,7 @@ rescored from these with `--report`, with no model calls.
 | LangGraph, answer tool named on the last call (`langgraph_last`), 5 trials | 2026-12-24, `claude-haiku-5-5` | `qa_langgraph_last@claude-haiku-5-5/1798115046-67648.jsonl` |
 | LangGraph, answer tool named on the last call (`langgraph_last`), 5 trials | 2026-12-24, `gpt-5.6-luna` | `qa_langgraph_last@gpt-5.6-luna/1798115581-67995.jsonl` |
 | Requests on the wire, with `langgraph_last` | 2026-12-23, no model | `docs/request_capture_langgraph_last_2026-12-23.json`, from `scripts/request_capture.py` |
+| Requests on the wire, with `strands_last` | 2026-12-24, no model | `docs/request_capture_strands_last_2026-12-24.json`, from `scripts/request_capture.py` |
 | Right, wrong and no answer; tool calls; uncached tokens | from the question records above | `scripts/outcomes.py` |
 
 These are the only records in `src/evals/runs/`. The one result with no record here is

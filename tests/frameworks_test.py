@@ -155,6 +155,108 @@ def test_strands_without_submission_is_incomplete(
     )
 
 
+class RecordingStrandsModel(ScriptedStrandsModel):
+    """Also records, per model call, the messages and tool choice it was sent."""
+
+    def __init__(self, script: list[tuple[str, dict[str, Any]]]) -> None:
+        super().__init__(script)
+        self.sent: list[list[Any]] = []
+        self.choices: list[Any] = []
+
+    async def stream(
+        self, messages: Any, tool_specs: Any = None, *args: Any, **kwargs: Any
+    ) -> AsyncIterator[Any]:  # type: ignore[override]
+        self.sent.append(json.loads(json.dumps(messages, default=str)))
+        self.choices.append(kwargs.get("tool_choice"))
+        async for event in super().stream(messages, tool_specs, *args, **kwargs):
+            yield event
+
+
+def use_recording_strands(
+    monkeypatch: pytest.MonkeyPatch, script: Sequence[tuple[str, dict[str, Any]]]
+) -> RecordingStrandsModel:
+    model = RecordingStrandsModel(list(script))
+
+    def factory(**_: Any) -> RecordingStrandsModel:
+        return model
+
+    monkeypatch.setattr("strands.models.openai.OpenAIModel", factory)
+    return model
+
+
+def notice_count(messages: list[Any], notice: str) -> int:
+    return sum(
+        1 for m in messages for block in m.get("content", []) if block.get("text") == notice
+    )
+
+
+def test_strands_last_changes_only_the_tenth_call(
+    monkeypatch: pytest.MonkeyPatch, corpus: dict[str, str], question: Any
+) -> None:
+    from evals.qa.frameworks import strands_last_system
+    from evals.qa.systems import AGENT_TURNS, TERMINAL
+
+    model = use_recording_strands(
+        monkeypatch, [SEARCH] * (AGENT_TURNS - 1) + [("submit_answer", ANSWER)]
+    )
+    system = strands_last_system(corpus)
+    result = system.run(question)
+    assert system.id == "qa_strands_last"
+    assert result.response == QAResponse.model_validate(ANSWER)
+    assert model.calls == AGENT_TURNS
+    assert model.choices == [None] * (AGENT_TURNS - 1) + [{"tool": {"name": "submit_answer"}}]
+    for messages in model.sent[:-1]:  # calls 1 to 9: no notice
+        assert notice_count(messages, TERMINAL.notice) == 0
+    last = model.sent[-1][-1]
+    assert last["role"] == "user" and last["content"] == [{"text": TERMINAL.notice}]
+    assert notice_count(model.sent[-1], TERMINAL.notice) == 1
+
+
+def test_strands_last_makes_no_eleventh_call(
+    monkeypatch: pytest.MonkeyPatch, corpus: dict[str, str], question: Any
+) -> None:
+    from evals.qa.frameworks import strands_last_system
+    from evals.qa.systems import AGENT_TURNS
+
+    # a model that ignores the named tool and searches again
+    model = use_recording_strands(monkeypatch, [SEARCH] * (AGENT_TURNS + 2))
+    result = strands_last_system(corpus).run(question)
+    assert result.response is None and result.failure
+    assert model.calls == AGENT_TURNS
+
+
+def test_strands_last_early_answer_is_untouched(
+    monkeypatch: pytest.MonkeyPatch, corpus: dict[str, str], question: Any
+) -> None:
+    from evals.qa.frameworks import strands_last_system
+
+    model = use_recording_strands(monkeypatch, [SEARCH, ("submit_answer", ANSWER)])
+    result = strands_last_system(corpus).run(question)
+    assert result.response == QAResponse.model_validate(ANSWER)
+    assert model.choices == [None, None]
+
+
+def test_strands_last_turn_keeps_the_notice_out_of_the_history() -> None:
+    from strands.middleware import InvokeModelContext
+
+    from evals.qa.frameworks import strands_last_turn
+
+    history: list[Any] = [
+        {"role": "user", "content": [{"text": "Question: q"}]},
+        {"role": "assistant", "content": [{"text": "a"}]},
+    ]
+    context = InvokeModelContext(
+        agent=cast(Any, None), messages=list(history), system_prompt="s",
+        tool_specs=[], tool_choice=None, invocation_state={}, model=cast(Any, None),
+    )
+    changed = strands_last_turn("submit_answer", "last", turns=2)(context)
+    assert changed.messages[-1] == {"role": "user", "content": [{"text": "last"}]}
+    assert changed.tool_choice == {"tool": {"name": "submit_answer"}}
+    assert context.messages == history  # the context passed in is not changed
+    untouched = strands_last_turn("submit_answer", "last", turns=3)(context)
+    assert untouched is context
+
+
 # ---- LangGraph ----
 
 
