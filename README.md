@@ -119,6 +119,11 @@ rescored from these with `--report`, with no model calls.
 | Strict mode, 25 dev questions × 3 trials | 2026-11-26, `gpt-5.6-luna` | `qa_agent@gpt-5.6-luna+strict/1795709579-71713.jsonl` (no titles, strict), `qa_agent@gpt-5.6-luna+not-strict-control/1795709859-72254.jsonl` (no titles, not strict), `qa_agent@gpt-5.6-luna+strict+titles/1795708164-68599.jsonl` (titles, strict) |
 | Schema conversion by each SDK | 2026-12-23, no model | `docs/schema_conversion_2026-12-23.json`, from `scripts/schema_conversion.py` |
 | Requests on the wire | 2026-12-23, no model | `docs/request_capture_2026-12-23.json`, from `scripts/request_capture.py` |
+| LangGraph, tool required, 5 trials | 2026-12-23, `claude-haiku-5-5` | `qa_langgraph@claude-haiku-5-5/1798038260-42071.jsonl` |
+| LangGraph, tool choice left to the model, 5 trials | 2026-12-23, `claude-haiku-5-5` | `qa_langgraph_auto@claude-haiku-5-5/1798038578-42444.jsonl` |
+| LangGraph, answer tool named on the last call (`langgraph_last`), 5 trials | 2026-12-24, `claude-haiku-5-5` | `qa_langgraph_last@claude-haiku-5-5/1798115046-67648.jsonl` |
+| LangGraph, answer tool named on the last call (`langgraph_last`), 5 trials | 2026-12-24, `gpt-5.6-luna` | `qa_langgraph_last@gpt-5.6-luna/1798115581-67995.jsonl` |
+| Requests on the wire, with `langgraph_last` | 2026-12-23, no model | `docs/request_capture_langgraph_last_2026-12-23.json`, from `scripts/request_capture.py` |
 | Right, wrong and no answer; tool calls; uncached tokens | from the question records above | `scripts/outcomes.py` |
 
 These are the only records in `src/evals/runs/`. The one result with no record here is

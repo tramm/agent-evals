@@ -26,6 +26,11 @@ CITED = [
     "qa_strands@claude-haiku-5-5/1796042898-40350.jsonl",
     "qa_langgraph@claude-haiku-5-5/1796042963-40467.jsonl",
     "qa_langgraph_auto@claude-haiku-5-5/1796109368-42340.jsonl",
+    # tool-choice policies in the LangChain agent, 5 trials (docs/qa_suite.md, 6.2 and 6.3)
+    "qa_langgraph@claude-haiku-5-5/1798038260-42071.jsonl",
+    "qa_langgraph_auto@claude-haiku-5-5/1798038578-42444.jsonl",
+    "qa_langgraph_last@claude-haiku-5-5/1798115046-67648.jsonl",
+    "qa_langgraph_last@gpt-5.6-luna/1798115581-67995.jsonl",
 ]
 TOOLS = ("list_contracts", "search_contracts", "read_section")
 
