@@ -83,18 +83,20 @@ run counted wrong): tether 0.981 / 0.981, Strands 0.982 / 0.982, LangGraph 0.979
 On one real agreement that is not in this repository, all three scored 0.889,
 missing the same field.
 
-**Fault cases** (2026-11-30, scripted models, pinned versions, one Mac):
+**Fault cases** (2026-11-30 on one Mac; run again 2026-12-23 on two-core Linux; scripted models, pinned versions):
 
 | Case | tether | LangGraph | Strands |
 |---|---|---|---|
 | Approved notice killed after it was sent | 1 sent; a person says what happened | 2 sent | 2 sent; approval given again |
 | Killed before it was sent | 1; a person says "it did not run" and the same call runs | 1 | 1; approval given again |
 | Approval recorded, tool not started | 1; nothing asked | 1 | 1; approval given again |
-| Approve and reject at once (20 races) | one answer recorded, 20 of 20 | both taken, 20 of 20; the rejecting caller told "not sent" while the notice went out in 18 | both taken, 20 of 20; the rejecting caller told "not sent" while the notice went out in 20 |
+| Approve and reject at once (20 races) | one answer recorded, 20 of 20 | both taken, 20 of 20; the rejecting caller told "not sent" while the notice went out in 18 (30 Nov) and 20 (23 Dec) | both taken, 20 of 20; the rejecting caller told "not sent" while the notice went out in 20, both runs |
 
-The race counts are that run's, on that machine: the split between outcomes depends on
-timing and has varied between machines. With both answers taken, which ending the run's
-stored record keeps is being re-measured and is not reported here. Both frameworks' behaviours are documented, not
+Every case except the race gave the same result in both runs. The race counts are each
+run's, on its machine: the split between outcomes depends on timing. With both answers
+taken, which ending the run's stored record keeps depends on which process writes last:
+on 23 Dec it ended "not sent" after the notice went out in 2 of 20 LangGraph races and
+6 of 20 Strands races. Both frameworks' behaviours are documented, not
 bugs. All eight cases, what the model was told in each, and the limits:
 `docs/fault_injection.md`.
 
@@ -114,7 +116,7 @@ rescored from these with `--report`, with no model calls.
 | On Claude | 2026-11-30 and 12-01, `claude-haiku-5-5` | `qa_agent@claude-haiku-5-5/1796042835-40199.jsonl`, `qa_strands@…/1796042898-40350.jsonl`, `qa_langgraph@…/1796042963-40467.jsonl`, `qa_langgraph_auto@…/1796109368-42340.jsonl` |
 | Scalars, 3 trials | 2026-11-26, `gpt-5.6-luna` | `agent@gpt-5.6-luna/1795693602-40485.jsonl`, `strands@…/1795693788-40921.jsonl`, `langgraph@…/1795693945-41267.jsonl` |
 | Forced tool choice sent unforced (tether's last turn, 3 turns) | 2026-11-30, `claude-haiku-5-5` | `qa_agent@claude-haiku-5-5+no-forcing+turns3/1796043195-41096.jsonl` |
-| Fault cases | 2026-11-30 | `docs/faults/results_2026-11-30.json` |
+| Fault cases | 2026-11-30, 2026-12-23 | `docs/faults/results_2026-11-30.json`, `docs/faults/results_2026-12-23.json` |
 | Runtime cost | 2026-11-30, `gpt-5.6-luna` | `qa_agent@gpt-5.6-luna/1796036051-26221.jsonl`; spans and metrics in `docs/telemetry/` |
 | Strict mode, 25 dev questions × 3 trials | 2026-11-26, `gpt-5.6-luna` | `qa_agent@gpt-5.6-luna+strict/1795709579-71713.jsonl` (no titles, strict), `qa_agent@gpt-5.6-luna+not-strict-control/1795709859-72254.jsonl` (no titles, not strict), `qa_agent@gpt-5.6-luna+strict+titles/1795708164-68599.jsonl` (titles, strict) |
 | Schema conversion by each SDK | 2026-12-23, no model | `docs/schema_conversion_2026-12-23.json`, from `scripts/schema_conversion.py` |
