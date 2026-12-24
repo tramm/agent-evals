@@ -1,0 +1,2963 @@
+{
+ "invalid": {
+  "agent": {
+   "answered": true,
+   "failure": null,
+   "first_roles": [
+    "system",
+    "user"
+   ],
+   "newest_message": [
+    {
+     "content": "Question: On what date does the agreement between Kalpataru Care Technoparks Private Limited and Navkar Facility Services Private Limited take effect?",
+     "role": "user"
+    },
+    {
+     "content": "\"[ifm-0022 | Article 2] (SHRAVASTI HEALTHCARE PRIVATE LIMITED with Navkar Facility Services Private Limited)\\n## ARTICLE 2 \\u2013 TENURE OF THE AGREEMENT\\n\\n(a) This Agreement shall come into force and be effective from 8th March 2024.\\n\\n(b) This Agreement shall continue in force for a period of 11 (eleven) months from the date specified in sub-clause (a), unless terminated earlier as provided in",
+     "role": "tool"
+    },
+    {
+     "content": "\"## SERVICES AGREEMENT\\n\\nThis Services Agreement ('Agreement') is made at Ahmedabad on this 26 January 2025\\n\\n## BY AND BETWEEN\\n\\nKALPATARU CARE TECHNOPARKS PRIVATE LIMITED, a company incorporated under the Companies Act, 2013, hereinafter referred to as the 'Client'\\n\\nAND\\n\\nM/s. Navkar Facility Services Private Limited, hereinafter referred to as the 'Service Provider'.\\n\\nClient and Service",
+     "role": "tool"
+    },
+    {
+     "content": "1 validation error for SubmitResult\npayload.answer.days.value\n  Field required [type=missing, input_value={'kind': 'days'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing",
+     "role": "tool"
+    }
+   ],
+   "requests": 4,
+   "settings": {
+    "max_completion_tokens": 6000,
+    "model": "gpt-5.6-luna",
+    "reasoning_effort": "none"
+   },
+   "tool_choice": [
+    "auto",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   "tools": [
+    {
+     "function": {
+      "description": "List every contract in the collection: document id, Client, Service Provider, place and date made.",
+      "name": "list_contracts",
+      "parameters": {
+       "additionalProperties": false,
+       "properties": {},
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Search all contracts; returns the best-matching passages with document id and section label.",
+      "name": "search_contracts",
+      "parameters": {
+       "additionalProperties": false,
+       "properties": {
+        "query": {
+         "description": "keywords, e.g. party names and the term sought",
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Read one whole section of one contract.",
+      "name": "read_section",
+      "parameters": {
+       "additionalProperties": false,
+       "properties": {
+        "doc_id": {
+         "description": "document id, e.g. ifm-0007",
+         "type": "string"
+        },
+        "section": {
+         "description": "section label, e.g. \"Clause 4\", \"Article IV\", \"Annexure I\", \"Preamble\"",
+         "type": "string"
+        }
+       },
+       "required": [
+        "doc_id",
+        "section"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Submit the answer and its evidence",
+      "name": "submit_answer",
+      "parameters": {
+       "$defs": {
+        "Days": {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "days",
+           "type": "string"
+          },
+          "value": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        },
+        "Documents": {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "documents",
+           "type": "string"
+          },
+          "value": {
+           "description": "document ids, e.g. ifm-0007",
+           "items": {
+            "type": "string"
+           },
+           "type": "array"
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        },
+        "Evidence": {
+         "additionalProperties": false,
+         "properties": {
+          "doc_id": {
+           "type": "string"
+          },
+          "section": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "doc_id",
+          "section"
+         ],
+         "type": "object"
+        },
+        "Months": {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "months",
+           "type": "string"
+          },
+          "value": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        },
+        "NotFound": {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "not_found",
+           "type": "string"
+          }
+         },
+         "required": [
+          "kind"
+         ],
+         "type": "object"
+        },
+        "OnDate": {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "date",
+           "type": "string"
+          },
+          "value": {
+           "description": "ISO date, YYYY-MM-DD",
+           "format": "date",
+           "type": "string"
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        },
+        "Percent": {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "percent",
+           "type": "string"
+          },
+          "value": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+             "type": "string"
+            }
+           ]
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        },
+        "QAResponse": {
+         "additionalProperties": false,
+         "description": "What a system returns: the answer and the sections it rests on.",
+         "properties": {
+          "answer": {
+           "discriminator": {
+            "mapping": {
+             "date": "#/$defs/OnDate",
+             "days": "#/$defs/Days",
+             "documents": "#/$defs/Documents",
+             "months": "#/$defs/Months",
+             "not_found": "#/$defs/NotFound",
+             "percent": "#/$defs/Percent",
+             "yes_no": "#/$defs/YesNo"
+            },
+            "propertyName": "kind"
+           },
+           "oneOf": [
+            {
+             "$ref": "#/$defs/Days"
+            },
+            {
+             "$ref": "#/$defs/Months"
+            },
+            {
+             "$ref": "#/$defs/OnDate"
+            },
+            {
+             "$ref": "#/$defs/Percent"
+            },
+            {
+             "$ref": "#/$defs/YesNo"
+            },
+            {
+             "$ref": "#/$defs/Documents"
+            },
+            {
+             "$ref": "#/$defs/NotFound"
+            }
+           ]
+          },
+          "evidence": {
+           "items": {
+            "$ref": "#/$defs/Evidence"
+           },
+           "type": "array"
+          }
+         },
+         "required": [
+          "answer",
+          "evidence"
+         ],
+         "type": "object"
+        },
+        "YesNo": {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "yes_no",
+           "type": "string"
+          },
+          "value": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        }
+       },
+       "additionalProperties": false,
+       "properties": {
+        "outcome": {
+         "enum": [
+          "completed"
+         ],
+         "type": "string"
+        },
+        "payload": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/QAResponse"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "reason": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        }
+       },
+       "required": [
+        "outcome"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    }
+   ]
+  },
+  "langgraph": {
+   "answered": false,
+   "failure": "no valid structured response",
+   "first_roles": [
+    "system",
+    "user"
+   ],
+   "newest_message": [
+    {
+     "content": "Question: On what date does the agreement between Kalpataru Care Technoparks Private Limited and Navkar Facility Services Private Limited take effect?",
+     "role": "user"
+    },
+    {
+     "content": "[ifm-0022 | Article 2] (SHRAVASTI HEALTHCARE PRIVATE LIMITED with Navkar Facility Services Private Limited)\n## ARTICLE 2 \u2013 TENURE OF THE AGREEMENT\n\n(a) This Agreement shall come into force and be effective from 8th March 2024.\n\n(b) This Agreement shall continue in force for a period of 11 (eleven) months from the date specified in sub-clause (a), unless terminated earlier as provided in Article 13",
+     "role": "tool"
+    },
+    {
+     "content": "## SERVICES AGREEMENT\n\nThis Services Agreement ('Agreement') is made at Ahmedabad on this 26 January 2025\n\n## BY AND BETWEEN\n\nKALPATARU CARE TECHNOPARKS PRIVATE LIMITED, a company incorporated under the Companies Act, 2013, hereinafter referred to as the 'Client'\n\nAND\n\nM/s. Navkar Facility Services Private Limited, hereinafter referred to as the 'Service Provider'.\n\nClient and Service Provider sha",
+     "role": "tool"
+    }
+   ],
+   "requests": 3,
+   "settings": {
+    "max_completion_tokens": 6000,
+    "model": "gpt-5.6-luna",
+    "reasoning_effort": "none",
+    "stream": false
+   },
+   "tool_choice": [
+    "required",
+    "required",
+    "required"
+   ],
+   "tools": [
+    {
+     "function": {
+      "description": "List every contract in the collection: document id, Client, Service Provider, place and date made.",
+      "name": "list_contracts",
+      "parameters": {
+       "properties": {},
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Search all contracts; returns the best-matching passages with document id and section label.",
+      "name": "search_contracts",
+      "parameters": {
+       "properties": {
+        "query": {
+         "description": "keywords, e.g. party names and the term sought",
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Read one whole section of one contract.",
+      "name": "read_section",
+      "parameters": {
+       "properties": {
+        "doc_id": {
+         "description": "document id, e.g. ifm-0007",
+         "type": "string"
+        },
+        "section": {
+         "description": "section label, e.g. \"Clause 4\", \"Article IV\", \"Annexure I\", \"Preamble\"",
+         "type": "string"
+        }
+       },
+       "required": [
+        "doc_id",
+        "section"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Submit the answer and its evidence",
+      "name": "submit_answer",
+      "parameters": {
+       "additionalProperties": false,
+       "properties": {
+        "answer": {
+         "oneOf": [
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "days",
+             "type": "string"
+            },
+            "value": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "months",
+             "type": "string"
+            },
+            "value": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "date",
+             "type": "string"
+            },
+            "value": {
+             "description": "ISO date, YYYY-MM-DD",
+             "format": "date",
+             "type": "string"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "percent",
+             "type": "string"
+            },
+            "value": {
+             "anyOf": [
+              {
+               "type": "number"
+              },
+              {
+               "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+               "type": "string"
+              }
+             ]
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "yes_no",
+             "type": "string"
+            },
+            "value": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "documents",
+             "type": "string"
+            },
+            "value": {
+             "description": "document ids, e.g. ifm-0007",
+             "items": {
+              "type": "string"
+             },
+             "type": "array"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "not_found",
+             "type": "string"
+            }
+           },
+           "required": [
+            "kind"
+           ],
+           "type": "object"
+          }
+         ]
+        },
+        "evidence": {
+         "items": {
+          "additionalProperties": false,
+          "properties": {
+           "doc_id": {
+            "type": "string"
+           },
+           "section": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "doc_id",
+           "section"
+          ],
+          "type": "object"
+         },
+         "type": "array"
+        }
+       },
+       "required": [
+        "answer",
+        "evidence"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    }
+   ]
+  },
+  "langgraph_auto": {
+   "answered": false,
+   "failure": "no valid structured response",
+   "first_roles": [
+    "system",
+    "user"
+   ],
+   "newest_message": [
+    {
+     "content": "Question: On what date does the agreement between Kalpataru Care Technoparks Private Limited and Navkar Facility Services Private Limited take effect?",
+     "role": "user"
+    },
+    {
+     "content": "[ifm-0022 | Article 2] (SHRAVASTI HEALTHCARE PRIVATE LIMITED with Navkar Facility Services Private Limited)\n## ARTICLE 2 \u2013 TENURE OF THE AGREEMENT\n\n(a) This Agreement shall come into force and be effective from 8th March 2024.\n\n(b) This Agreement shall continue in force for a period of 11 (eleven) months from the date specified in sub-clause (a), unless terminated earlier as provided in Article 13",
+     "role": "tool"
+    },
+    {
+     "content": "## SERVICES AGREEMENT\n\nThis Services Agreement ('Agreement') is made at Ahmedabad on this 26 January 2025\n\n## BY AND BETWEEN\n\nKALPATARU CARE TECHNOPARKS PRIVATE LIMITED, a company incorporated under the Companies Act, 2013, hereinafter referred to as the 'Client'\n\nAND\n\nM/s. Navkar Facility Services Private Limited, hereinafter referred to as the 'Service Provider'.\n\nClient and Service Provider sha",
+     "role": "tool"
+    }
+   ],
+   "requests": 3,
+   "settings": {
+    "max_completion_tokens": 6000,
+    "model": "gpt-5.6-luna",
+    "reasoning_effort": "none",
+    "stream": false
+   },
+   "tool_choice": [
+    "auto",
+    "auto",
+    "auto"
+   ],
+   "tools": [
+    {
+     "function": {
+      "description": "List every contract in the collection: document id, Client, Service Provider, place and date made.",
+      "name": "list_contracts",
+      "parameters": {
+       "properties": {},
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Search all contracts; returns the best-matching passages with document id and section label.",
+      "name": "search_contracts",
+      "parameters": {
+       "properties": {
+        "query": {
+         "description": "keywords, e.g. party names and the term sought",
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Read one whole section of one contract.",
+      "name": "read_section",
+      "parameters": {
+       "properties": {
+        "doc_id": {
+         "description": "document id, e.g. ifm-0007",
+         "type": "string"
+        },
+        "section": {
+         "description": "section label, e.g. \"Clause 4\", \"Article IV\", \"Annexure I\", \"Preamble\"",
+         "type": "string"
+        }
+       },
+       "required": [
+        "doc_id",
+        "section"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Submit the answer and its evidence",
+      "name": "submit_answer",
+      "parameters": {
+       "additionalProperties": false,
+       "properties": {
+        "answer": {
+         "oneOf": [
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "days",
+             "type": "string"
+            },
+            "value": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "months",
+             "type": "string"
+            },
+            "value": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "date",
+             "type": "string"
+            },
+            "value": {
+             "description": "ISO date, YYYY-MM-DD",
+             "format": "date",
+             "type": "string"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "percent",
+             "type": "string"
+            },
+            "value": {
+             "anyOf": [
+              {
+               "type": "number"
+              },
+              {
+               "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+               "type": "string"
+              }
+             ]
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "yes_no",
+             "type": "string"
+            },
+            "value": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "documents",
+             "type": "string"
+            },
+            "value": {
+             "description": "document ids, e.g. ifm-0007",
+             "items": {
+              "type": "string"
+             },
+             "type": "array"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "not_found",
+             "type": "string"
+            }
+           },
+           "required": [
+            "kind"
+           ],
+           "type": "object"
+          }
+         ]
+        },
+        "evidence": {
+         "items": {
+          "additionalProperties": false,
+          "properties": {
+           "doc_id": {
+            "type": "string"
+           },
+           "section": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "doc_id",
+           "section"
+          ],
+          "type": "object"
+         },
+         "type": "array"
+        }
+       },
+       "required": [
+        "answer",
+        "evidence"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    }
+   ]
+  },
+  "langgraph_last": {
+   "answered": false,
+   "failure": "no valid structured response",
+   "first_roles": [
+    "system",
+    "user"
+   ],
+   "newest_message": [
+    {
+     "content": "Question: On what date does the agreement between Kalpataru Care Technoparks Private Limited and Navkar Facility Services Private Limited take effect?",
+     "role": "user"
+    },
+    {
+     "content": "[ifm-0022 | Article 2] (SHRAVASTI HEALTHCARE PRIVATE LIMITED with Navkar Facility Services Private Limited)\n## ARTICLE 2 \u2013 TENURE OF THE AGREEMENT\n\n(a) This Agreement shall come into force and be effective from 8th March 2024.\n\n(b) This Agreement shall continue in force for a period of 11 (eleven) months from the date specified in sub-clause (a), unless terminated earlier as provided in Article 13",
+     "role": "tool"
+    },
+    {
+     "content": "## SERVICES AGREEMENT\n\nThis Services Agreement ('Agreement') is made at Ahmedabad on this 26 January 2025\n\n## BY AND BETWEEN\n\nKALPATARU CARE TECHNOPARKS PRIVATE LIMITED, a company incorporated under the Companies Act, 2013, hereinafter referred to as the 'Client'\n\nAND\n\nM/s. Navkar Facility Services Private Limited, hereinafter referred to as the 'Service Provider'.\n\nClient and Service Provider sha",
+     "role": "tool"
+    }
+   ],
+   "requests": 3,
+   "settings": {
+    "max_completion_tokens": 6000,
+    "model": "gpt-5.6-luna",
+    "reasoning_effort": "none",
+    "stream": false
+   },
+   "tool_choice": [
+    "auto",
+    "auto",
+    "auto"
+   ],
+   "tools": [
+    {
+     "function": {
+      "description": "List every contract in the collection: document id, Client, Service Provider, place and date made.",
+      "name": "list_contracts",
+      "parameters": {
+       "properties": {},
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Search all contracts; returns the best-matching passages with document id and section label.",
+      "name": "search_contracts",
+      "parameters": {
+       "properties": {
+        "query": {
+         "description": "keywords, e.g. party names and the term sought",
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Read one whole section of one contract.",
+      "name": "read_section",
+      "parameters": {
+       "properties": {
+        "doc_id": {
+         "description": "document id, e.g. ifm-0007",
+         "type": "string"
+        },
+        "section": {
+         "description": "section label, e.g. \"Clause 4\", \"Article IV\", \"Annexure I\", \"Preamble\"",
+         "type": "string"
+        }
+       },
+       "required": [
+        "doc_id",
+        "section"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Submit the answer and its evidence",
+      "name": "submit_answer",
+      "parameters": {
+       "additionalProperties": false,
+       "properties": {
+        "answer": {
+         "oneOf": [
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "days",
+             "type": "string"
+            },
+            "value": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "months",
+             "type": "string"
+            },
+            "value": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "date",
+             "type": "string"
+            },
+            "value": {
+             "description": "ISO date, YYYY-MM-DD",
+             "format": "date",
+             "type": "string"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "percent",
+             "type": "string"
+            },
+            "value": {
+             "anyOf": [
+              {
+               "type": "number"
+              },
+              {
+               "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+               "type": "string"
+              }
+             ]
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "yes_no",
+             "type": "string"
+            },
+            "value": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "documents",
+             "type": "string"
+            },
+            "value": {
+             "description": "document ids, e.g. ifm-0007",
+             "items": {
+              "type": "string"
+             },
+             "type": "array"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "not_found",
+             "type": "string"
+            }
+           },
+           "required": [
+            "kind"
+           ],
+           "type": "object"
+          }
+         ]
+        },
+        "evidence": {
+         "items": {
+          "additionalProperties": false,
+          "properties": {
+           "doc_id": {
+            "type": "string"
+           },
+           "section": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "doc_id",
+           "section"
+          ],
+          "type": "object"
+         },
+         "type": "array"
+        }
+       },
+       "required": [
+        "answer",
+        "evidence"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    }
+   ]
+  },
+  "strands": {
+   "answered": true,
+   "failure": null,
+   "first_roles": [
+    "system",
+    "user"
+   ],
+   "newest_message": [
+    {
+     "content": "Question: On what date does the agreement between Kalpataru Care Technoparks Private Limited and Navkar Facility Services Private Limited take effect?",
+     "role": "user"
+    },
+    {
+     "content": "[ifm-0022 | Article 2] (SHRAVASTI HEALTHCARE PRIVATE LIMITED with Navkar Facility Services Private Limited)\n## ARTICLE 2 \u2013 TENURE OF THE AGREEMENT\n\n(a) This Agreement shall come into force and be effective from 8th March 2024.\n\n(b) This Agreement shall continue in force for a period of 11 (eleven) months from the date specified in sub-clause (a), unless terminated earlier as provided in Article 13",
+     "role": "tool"
+    },
+    {
+     "content": "## SERVICES AGREEMENT\n\nThis Services Agreement ('Agreement') is made at Ahmedabad on this 26 January 2025\n\n## BY AND BETWEEN\n\nKALPATARU CARE TECHNOPARKS PRIVATE LIMITED, a company incorporated under the Companies Act, 2013, hereinafter referred to as the 'Client'\n\nAND\n\nM/s. Navkar Facility Services Private Limited, hereinafter referred to as the 'Service Provider'.\n\nClient and Service Provider sha",
+     "role": "tool"
+    },
+    {
+     "content": "Invalid submission, fix and resubmit: 1 validation error for QAResponse\nanswer.days.value\n  Field required [type=missing, input_value={'kind': 'days'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing",
+     "role": "tool"
+    }
+   ],
+   "requests": 4,
+   "settings": {
+    "max_completion_tokens": 6000,
+    "model": "gpt-5.6-luna",
+    "reasoning_effort": "none",
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    }
+   },
+   "tool_choice": [
+    "(not sent)",
+    "(not sent)",
+    "(not sent)",
+    "(not sent)"
+   ],
+   "tools": [
+    {
+     "function": {
+      "description": "List every contract in the collection: document id, Client, Service Provider, place and date made.",
+      "name": "list_contracts",
+      "parameters": {
+       "properties": {},
+       "required": [],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Search all contracts; returns the best-matching passages with document id and section label.",
+      "name": "search_contracts",
+      "parameters": {
+       "properties": {
+        "query": {
+         "description": "keywords, e.g. party names and the term sought",
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Read one whole section of one contract.",
+      "name": "read_section",
+      "parameters": {
+       "properties": {
+        "doc_id": {
+         "description": "document id, e.g. ifm-0007",
+         "type": "string"
+        },
+        "section": {
+         "description": "section label, e.g. \"Clause 4\", \"Article IV\", \"Annexure I\", \"Preamble\"",
+         "type": "string"
+        }
+       },
+       "required": [
+        "doc_id",
+        "section"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Submit the answer and its evidence",
+      "name": "submit_answer",
+      "parameters": {
+       "additionalProperties": false,
+       "description": "What a system returns: the answer and the sections it rests on.",
+       "properties": {
+        "answer": {
+         "description": "Property answer",
+         "oneOf": [
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "days",
+             "type": "string"
+            },
+            "value": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "months",
+             "type": "string"
+            },
+            "value": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "date",
+             "type": "string"
+            },
+            "value": {
+             "description": "ISO date, YYYY-MM-DD",
+             "format": "date",
+             "type": "string"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "percent",
+             "type": "string"
+            },
+            "value": {
+             "anyOf": [
+              {
+               "type": "number"
+              },
+              {
+               "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+               "type": "string"
+              }
+             ]
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "yes_no",
+             "type": "string"
+            },
+            "value": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "documents",
+             "type": "string"
+            },
+            "value": {
+             "description": "document ids, e.g. ifm-0007",
+             "items": {
+              "type": "string"
+             },
+             "type": "array"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "not_found",
+             "type": "string"
+            }
+           },
+           "required": [
+            "kind"
+           ],
+           "type": "object"
+          }
+         ]
+        },
+        "evidence": {
+         "description": "Property evidence",
+         "items": {
+          "additionalProperties": false,
+          "properties": {
+           "doc_id": {
+            "type": "string"
+           },
+           "section": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "doc_id",
+           "section"
+          ],
+          "type": "object"
+         },
+         "type": "array"
+        }
+       },
+       "required": [
+        "answer",
+        "evidence"
+       ],
+       "title": "QAResponse",
+       "type": "object"
+      }
+     },
+     "type": "function"
+    }
+   ]
+  }
+ },
+ "limit": {
+  "agent": {
+   "answered": true,
+   "failure": null,
+   "first_roles": [
+    "system",
+    "user"
+   ],
+   "newest_message": [
+    {
+     "content": "Question: On what date does the agreement between Kalpataru Care Technoparks Private Limited and Navkar Facility Services Private Limited take effect?",
+     "role": "user"
+    },
+    {
+     "content": "\"- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 Aug",
+     "role": "tool"
+    },
+    {
+     "content": "\"- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 Aug",
+     "role": "tool"
+    },
+    {
+     "content": "\"- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 Aug",
+     "role": "tool"
+    },
+    {
+     "content": "\"- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 Aug",
+     "role": "tool"
+    },
+    {
+     "content": "\"- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 Aug",
+     "role": "tool"
+    },
+    {
+     "content": "\"- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 Aug",
+     "role": "tool"
+    },
+    {
+     "content": "\"- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 Aug",
+     "role": "tool"
+    },
+    {
+     "content": "\"- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 Aug",
+     "role": "tool"
+    },
+    {
+     "content": "This is your last turn. Call `submit_answer` now with the best answer you have.",
+     "role": "user"
+    }
+   ],
+   "requests": 10,
+   "settings": {
+    "max_completion_tokens": 6000,
+    "model": "gpt-5.6-luna",
+    "reasoning_effort": "none"
+   },
+   "tool_choice": [
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "named: submit_answer"
+   ],
+   "tools": [
+    {
+     "function": {
+      "description": "List every contract in the collection: document id, Client, Service Provider, place and date made.",
+      "name": "list_contracts",
+      "parameters": {
+       "additionalProperties": false,
+       "properties": {},
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Search all contracts; returns the best-matching passages with document id and section label.",
+      "name": "search_contracts",
+      "parameters": {
+       "additionalProperties": false,
+       "properties": {
+        "query": {
+         "description": "keywords, e.g. party names and the term sought",
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Read one whole section of one contract.",
+      "name": "read_section",
+      "parameters": {
+       "additionalProperties": false,
+       "properties": {
+        "doc_id": {
+         "description": "document id, e.g. ifm-0007",
+         "type": "string"
+        },
+        "section": {
+         "description": "section label, e.g. \"Clause 4\", \"Article IV\", \"Annexure I\", \"Preamble\"",
+         "type": "string"
+        }
+       },
+       "required": [
+        "doc_id",
+        "section"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Submit the answer and its evidence",
+      "name": "submit_answer",
+      "parameters": {
+       "$defs": {
+        "Days": {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "days",
+           "type": "string"
+          },
+          "value": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        },
+        "Documents": {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "documents",
+           "type": "string"
+          },
+          "value": {
+           "description": "document ids, e.g. ifm-0007",
+           "items": {
+            "type": "string"
+           },
+           "type": "array"
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        },
+        "Evidence": {
+         "additionalProperties": false,
+         "properties": {
+          "doc_id": {
+           "type": "string"
+          },
+          "section": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "doc_id",
+          "section"
+         ],
+         "type": "object"
+        },
+        "Months": {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "months",
+           "type": "string"
+          },
+          "value": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        },
+        "NotFound": {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "not_found",
+           "type": "string"
+          }
+         },
+         "required": [
+          "kind"
+         ],
+         "type": "object"
+        },
+        "OnDate": {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "date",
+           "type": "string"
+          },
+          "value": {
+           "description": "ISO date, YYYY-MM-DD",
+           "format": "date",
+           "type": "string"
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        },
+        "Percent": {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "percent",
+           "type": "string"
+          },
+          "value": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+             "type": "string"
+            }
+           ]
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        },
+        "QAResponse": {
+         "additionalProperties": false,
+         "description": "What a system returns: the answer and the sections it rests on.",
+         "properties": {
+          "answer": {
+           "discriminator": {
+            "mapping": {
+             "date": "#/$defs/OnDate",
+             "days": "#/$defs/Days",
+             "documents": "#/$defs/Documents",
+             "months": "#/$defs/Months",
+             "not_found": "#/$defs/NotFound",
+             "percent": "#/$defs/Percent",
+             "yes_no": "#/$defs/YesNo"
+            },
+            "propertyName": "kind"
+           },
+           "oneOf": [
+            {
+             "$ref": "#/$defs/Days"
+            },
+            {
+             "$ref": "#/$defs/Months"
+            },
+            {
+             "$ref": "#/$defs/OnDate"
+            },
+            {
+             "$ref": "#/$defs/Percent"
+            },
+            {
+             "$ref": "#/$defs/YesNo"
+            },
+            {
+             "$ref": "#/$defs/Documents"
+            },
+            {
+             "$ref": "#/$defs/NotFound"
+            }
+           ]
+          },
+          "evidence": {
+           "items": {
+            "$ref": "#/$defs/Evidence"
+           },
+           "type": "array"
+          }
+         },
+         "required": [
+          "answer",
+          "evidence"
+         ],
+         "type": "object"
+        },
+        "YesNo": {
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "const": "yes_no",
+           "type": "string"
+          },
+          "value": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "kind",
+          "value"
+         ],
+         "type": "object"
+        }
+       },
+       "additionalProperties": false,
+       "properties": {
+        "outcome": {
+         "enum": [
+          "completed"
+         ],
+         "type": "string"
+        },
+        "payload": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/QAResponse"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        },
+        "reason": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null
+        }
+       },
+       "required": [
+        "outcome"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    }
+   ]
+  },
+  "langgraph": {
+   "answered": false,
+   "failure": "GraphRecursionError: Recursion limit of 21 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT",
+   "first_roles": [
+    "system",
+    "user"
+   ],
+   "newest_message": [
+    {
+     "content": "Question: On what date does the agreement between Kalpataru Care Technoparks Private Limited and Navkar Facility Services Private Limited take effect?",
+     "role": "user"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    }
+   ],
+   "requests": 11,
+   "settings": {
+    "max_completion_tokens": 6000,
+    "model": "gpt-5.6-luna",
+    "reasoning_effort": "none",
+    "stream": false
+   },
+   "tool_choice": [
+    "required",
+    "required",
+    "required",
+    "required",
+    "required",
+    "required",
+    "required",
+    "required",
+    "required",
+    "required",
+    "required"
+   ],
+   "tools": [
+    {
+     "function": {
+      "description": "List every contract in the collection: document id, Client, Service Provider, place and date made.",
+      "name": "list_contracts",
+      "parameters": {
+       "properties": {},
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Search all contracts; returns the best-matching passages with document id and section label.",
+      "name": "search_contracts",
+      "parameters": {
+       "properties": {
+        "query": {
+         "description": "keywords, e.g. party names and the term sought",
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Read one whole section of one contract.",
+      "name": "read_section",
+      "parameters": {
+       "properties": {
+        "doc_id": {
+         "description": "document id, e.g. ifm-0007",
+         "type": "string"
+        },
+        "section": {
+         "description": "section label, e.g. \"Clause 4\", \"Article IV\", \"Annexure I\", \"Preamble\"",
+         "type": "string"
+        }
+       },
+       "required": [
+        "doc_id",
+        "section"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Submit the answer and its evidence",
+      "name": "submit_answer",
+      "parameters": {
+       "additionalProperties": false,
+       "properties": {
+        "answer": {
+         "oneOf": [
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "days",
+             "type": "string"
+            },
+            "value": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "months",
+             "type": "string"
+            },
+            "value": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "date",
+             "type": "string"
+            },
+            "value": {
+             "description": "ISO date, YYYY-MM-DD",
+             "format": "date",
+             "type": "string"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "percent",
+             "type": "string"
+            },
+            "value": {
+             "anyOf": [
+              {
+               "type": "number"
+              },
+              {
+               "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+               "type": "string"
+              }
+             ]
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "yes_no",
+             "type": "string"
+            },
+            "value": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "documents",
+             "type": "string"
+            },
+            "value": {
+             "description": "document ids, e.g. ifm-0007",
+             "items": {
+              "type": "string"
+             },
+             "type": "array"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "not_found",
+             "type": "string"
+            }
+           },
+           "required": [
+            "kind"
+           ],
+           "type": "object"
+          }
+         ]
+        },
+        "evidence": {
+         "items": {
+          "additionalProperties": false,
+          "properties": {
+           "doc_id": {
+            "type": "string"
+           },
+           "section": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "doc_id",
+           "section"
+          ],
+          "type": "object"
+         },
+         "type": "array"
+        }
+       },
+       "required": [
+        "answer",
+        "evidence"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    }
+   ]
+  },
+  "langgraph_auto": {
+   "answered": false,
+   "failure": "GraphRecursionError: Recursion limit of 21 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT",
+   "first_roles": [
+    "system",
+    "user"
+   ],
+   "newest_message": [
+    {
+     "content": "Question: On what date does the agreement between Kalpataru Care Technoparks Private Limited and Navkar Facility Services Private Limited take effect?",
+     "role": "user"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    }
+   ],
+   "requests": 11,
+   "settings": {
+    "max_completion_tokens": 6000,
+    "model": "gpt-5.6-luna",
+    "reasoning_effort": "none",
+    "stream": false
+   },
+   "tool_choice": [
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   "tools": [
+    {
+     "function": {
+      "description": "List every contract in the collection: document id, Client, Service Provider, place and date made.",
+      "name": "list_contracts",
+      "parameters": {
+       "properties": {},
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Search all contracts; returns the best-matching passages with document id and section label.",
+      "name": "search_contracts",
+      "parameters": {
+       "properties": {
+        "query": {
+         "description": "keywords, e.g. party names and the term sought",
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Read one whole section of one contract.",
+      "name": "read_section",
+      "parameters": {
+       "properties": {
+        "doc_id": {
+         "description": "document id, e.g. ifm-0007",
+         "type": "string"
+        },
+        "section": {
+         "description": "section label, e.g. \"Clause 4\", \"Article IV\", \"Annexure I\", \"Preamble\"",
+         "type": "string"
+        }
+       },
+       "required": [
+        "doc_id",
+        "section"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Submit the answer and its evidence",
+      "name": "submit_answer",
+      "parameters": {
+       "additionalProperties": false,
+       "properties": {
+        "answer": {
+         "oneOf": [
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "days",
+             "type": "string"
+            },
+            "value": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "months",
+             "type": "string"
+            },
+            "value": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "date",
+             "type": "string"
+            },
+            "value": {
+             "description": "ISO date, YYYY-MM-DD",
+             "format": "date",
+             "type": "string"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "percent",
+             "type": "string"
+            },
+            "value": {
+             "anyOf": [
+              {
+               "type": "number"
+              },
+              {
+               "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+               "type": "string"
+              }
+             ]
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "yes_no",
+             "type": "string"
+            },
+            "value": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "documents",
+             "type": "string"
+            },
+            "value": {
+             "description": "document ids, e.g. ifm-0007",
+             "items": {
+              "type": "string"
+             },
+             "type": "array"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "not_found",
+             "type": "string"
+            }
+           },
+           "required": [
+            "kind"
+           ],
+           "type": "object"
+          }
+         ]
+        },
+        "evidence": {
+         "items": {
+          "additionalProperties": false,
+          "properties": {
+           "doc_id": {
+            "type": "string"
+           },
+           "section": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "doc_id",
+           "section"
+          ],
+          "type": "object"
+         },
+         "type": "array"
+        }
+       },
+       "required": [
+        "answer",
+        "evidence"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    }
+   ]
+  },
+  "langgraph_last": {
+   "answered": true,
+   "failure": null,
+   "first_roles": [
+    "system",
+    "user"
+   ],
+   "newest_message": [
+    {
+     "content": "Question: On what date does the agreement between Kalpataru Care Technoparks Private Limited and Navkar Facility Services Private Limited take effect?",
+     "role": "user"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "This is your last turn. Call `submit_answer` now with the best answer you have.",
+     "role": "user"
+    }
+   ],
+   "requests": 10,
+   "settings": {
+    "max_completion_tokens": 6000,
+    "model": "gpt-5.6-luna",
+    "reasoning_effort": "none",
+    "stream": false
+   },
+   "tool_choice": [
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "auto",
+    "named: submit_answer"
+   ],
+   "tools": [
+    {
+     "function": {
+      "description": "List every contract in the collection: document id, Client, Service Provider, place and date made.",
+      "name": "list_contracts",
+      "parameters": {
+       "properties": {},
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Search all contracts; returns the best-matching passages with document id and section label.",
+      "name": "search_contracts",
+      "parameters": {
+       "properties": {
+        "query": {
+         "description": "keywords, e.g. party names and the term sought",
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Read one whole section of one contract.",
+      "name": "read_section",
+      "parameters": {
+       "properties": {
+        "doc_id": {
+         "description": "document id, e.g. ifm-0007",
+         "type": "string"
+        },
+        "section": {
+         "description": "section label, e.g. \"Clause 4\", \"Article IV\", \"Annexure I\", \"Preamble\"",
+         "type": "string"
+        }
+       },
+       "required": [
+        "doc_id",
+        "section"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Submit the answer and its evidence",
+      "name": "submit_answer",
+      "parameters": {
+       "additionalProperties": false,
+       "properties": {
+        "answer": {
+         "oneOf": [
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "days",
+             "type": "string"
+            },
+            "value": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "months",
+             "type": "string"
+            },
+            "value": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "date",
+             "type": "string"
+            },
+            "value": {
+             "description": "ISO date, YYYY-MM-DD",
+             "format": "date",
+             "type": "string"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "percent",
+             "type": "string"
+            },
+            "value": {
+             "anyOf": [
+              {
+               "type": "number"
+              },
+              {
+               "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+               "type": "string"
+              }
+             ]
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "yes_no",
+             "type": "string"
+            },
+            "value": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "documents",
+             "type": "string"
+            },
+            "value": {
+             "description": "document ids, e.g. ifm-0007",
+             "items": {
+              "type": "string"
+             },
+             "type": "array"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "not_found",
+             "type": "string"
+            }
+           },
+           "required": [
+            "kind"
+           ],
+           "type": "object"
+          }
+         ]
+        },
+        "evidence": {
+         "items": {
+          "additionalProperties": false,
+          "properties": {
+           "doc_id": {
+            "type": "string"
+           },
+           "section": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "doc_id",
+           "section"
+          ],
+          "type": "object"
+         },
+         "type": "array"
+        }
+       },
+       "required": [
+        "answer",
+        "evidence"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    }
+   ]
+  },
+  "strands": {
+   "answered": false,
+   "failure": "no valid submission (0 attempts), stop_reason=limit_turns",
+   "first_roles": [
+    "system",
+    "user"
+   ],
+   "newest_message": [
+    {
+     "content": "Question: On what date does the agreement between Kalpataru Care Technoparks Private Limited and Navkar Facility Services Private Limited take effect?",
+     "role": "user"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    },
+    {
+     "content": "- ifm-0003: SHRAVASTI HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Bengaluru on this 27 August 2024)\n- ifm-0006: AMRUTDHARA HOSPITALS LIMITED with Swachh Seva Housekeeping Services LLP (made at Chennai on this 16 February 2026)\n- ifm-0007: VEDANTA VALLEY HEALTHCARE PRIVATE LIMITED with Shubham Facility Services Private Limited (made at Chennai on this 7 August",
+     "role": "tool"
+    }
+   ],
+   "requests": 10,
+   "settings": {
+    "max_completion_tokens": 6000,
+    "model": "gpt-5.6-luna",
+    "reasoning_effort": "none",
+    "stream": true,
+    "stream_options": {
+     "include_usage": true
+    }
+   },
+   "tool_choice": [
+    "(not sent)",
+    "(not sent)",
+    "(not sent)",
+    "(not sent)",
+    "(not sent)",
+    "(not sent)",
+    "(not sent)",
+    "(not sent)",
+    "(not sent)",
+    "(not sent)"
+   ],
+   "tools": [
+    {
+     "function": {
+      "description": "List every contract in the collection: document id, Client, Service Provider, place and date made.",
+      "name": "list_contracts",
+      "parameters": {
+       "properties": {},
+       "required": [],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Search all contracts; returns the best-matching passages with document id and section label.",
+      "name": "search_contracts",
+      "parameters": {
+       "properties": {
+        "query": {
+         "description": "keywords, e.g. party names and the term sought",
+         "type": "string"
+        }
+       },
+       "required": [
+        "query"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Read one whole section of one contract.",
+      "name": "read_section",
+      "parameters": {
+       "properties": {
+        "doc_id": {
+         "description": "document id, e.g. ifm-0007",
+         "type": "string"
+        },
+        "section": {
+         "description": "section label, e.g. \"Clause 4\", \"Article IV\", \"Annexure I\", \"Preamble\"",
+         "type": "string"
+        }
+       },
+       "required": [
+        "doc_id",
+        "section"
+       ],
+       "type": "object"
+      }
+     },
+     "type": "function"
+    },
+    {
+     "function": {
+      "description": "Submit the answer and its evidence",
+      "name": "submit_answer",
+      "parameters": {
+       "additionalProperties": false,
+       "description": "What a system returns: the answer and the sections it rests on.",
+       "properties": {
+        "answer": {
+         "description": "Property answer",
+         "oneOf": [
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "days",
+             "type": "string"
+            },
+            "value": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "months",
+             "type": "string"
+            },
+            "value": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "date",
+             "type": "string"
+            },
+            "value": {
+             "description": "ISO date, YYYY-MM-DD",
+             "format": "date",
+             "type": "string"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "percent",
+             "type": "string"
+            },
+            "value": {
+             "anyOf": [
+              {
+               "type": "number"
+              },
+              {
+               "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+               "type": "string"
+              }
+             ]
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "yes_no",
+             "type": "string"
+            },
+            "value": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "documents",
+             "type": "string"
+            },
+            "value": {
+             "description": "document ids, e.g. ifm-0007",
+             "items": {
+              "type": "string"
+             },
+             "type": "array"
+            }
+           },
+           "required": [
+            "kind",
+            "value"
+           ],
+           "type": "object"
+          },
+          {
+           "additionalProperties": false,
+           "properties": {
+            "kind": {
+             "const": "not_found",
+             "type": "string"
+            }
+           },
+           "required": [
+            "kind"
+           ],
+           "type": "object"
+          }
+         ]
+        },
+        "evidence": {
+         "description": "Property evidence",
+         "items": {
+          "additionalProperties": false,
+          "properties": {
+           "doc_id": {
+            "type": "string"
+           },
+           "section": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "doc_id",
+           "section"
+          ],
+          "type": "object"
+         },
+         "type": "array"
+        }
+       },
+       "required": [
+        "answer",
+        "evidence"
+       ],
+       "title": "QAResponse",
+       "type": "object"
+      }
+     },
+     "type": "function"
+    }
+   ]
+  }
+ }
+}

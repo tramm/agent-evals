@@ -121,6 +121,88 @@ In the third run `qa-026` answered `1509-09-15` twice and `qa-034` answered `162
 
 Strands leaves each union field as a bare title, and for the discriminated union keeps the `$ref`s without their definitions. LangChain inlines the alternatives and leaves the discriminator mapping pointing at definitions that are gone. This is why both frameworks are given one inlined schema (`tool_schema`). Rerun: `uv run python scripts/schema_conversion.py`; the schemas are in `docs/schema_conversion_2026-12-23.json`.
 
+### 6.2 Predictions for the tool-choice runs (written 2026-12-23, before the runs)
+
+| Run | Prediction |
+|---|---|
+| Haiku, tool required, 5 trials | Between 20 and 50 of 255 runs end with no answer (the single trial had 7 of 51) |
+| Haiku, tool choice left to the model, 5 trials | 0 to 3 of 255 end with no answer |
+| `langgraph_last`, Luna, 5 trials | 0 of 255 end with no answer; model calls and tokens within 5% of `langgraph_auto` |
+| `langgraph_last`, Haiku, 5 trials | 0 of 255 end with no answer |
+| Accuracy over all runs, `langgraph_last` against `langgraph_auto` | Higher or equal on both models. Wrong answers also rise, because a forced answer can be wrong |
+
+### 6.3 Results of the tool-choice runs (2026-12-23 and 12-24)
+
+51 questions × 5 trials each; Haiku 5.5 with `EVAL_THINKING=disabled`. Counts from `uv run python scripts/outcomes.py`. The section above is left as written before the runs.
+
+| Prediction | Result | |
+|---|---|---|
+| Haiku, tool required: 20 to 50 of 255 with no answer | 32 of 255, every one a `GraphRecursionError` after 11 model calls | hit |
+| Haiku, tool choice left to the model: 0 to 3 of 255 | 0 of 255 | hit |
+| `langgraph_last`, Luna: 0 of 255 with no answer | 0 of 255 | hit |
+| `langgraph_last`, Luna: model calls within 5% of `langgraph_auto` | 4.08 against 4.24 per run, −3.7% | hit |
+| `langgraph_last`, Luna: tokens within 5% of `langgraph_auto` | 10.6k against 11.3k per run, −6.2% | miss (lower) |
+| `langgraph_last`, Haiku: 0 of 255 with no answer | 0 of 255 | hit |
+| Accuracy over all runs, `langgraph_last` ≥ `langgraph_auto` | Luna 0.878 against 0.859; Haiku 0.922 against 0.918 | hit on both |
+| Wrong answers rise with `langgraph_last` | Luna 31 against 26: rose. Haiku 20 against 21: did not | hit on Luna, miss on Haiku |
+
+The Haiku miss on wrong answers follows from the row above it: with the tool choice left to the model no Haiku run ran out of turns, so the last-turn rule had nothing to force. One Haiku run and seven Luna runs reached the 10th call under `langgraph_last` and answered there; no run made an 11th call.
+
+**The three policies in the LangChain agent** (right / wrong / no answer, of 255):
+
+| Policy, in the LangChain agent | Luna | Haiku 5.5 |
+|---|---|---|
+| A tool required on every turn (`langgraph`) | 222 / 33 / 0 | 196 / 27 / 32 |
+| Tool choice left to the model (`langgraph_auto`) | 219 / 26 / 10 | 234 / 21 / 0 |
+| Left to the model; answer tool named on the last call (`langgraph_last`) | 224 / 31 / 0 | 235 / 20 / 0 |
+
+Luna rows 1 and 2 are the saved runs of 2026-11-26 and 12-01; every other cell is new. Tokens per run, same order: Luna 6.5k, 11.3k, 10.6k; Haiku 36.1k, 22.0k, 21.9k.
+
+How `langgraph_last` is built, and how it differs from the other two:
+
+- LangChain's `ToolStrategy` binds `tool_choice="any"` whatever a middleware sets (`langchain/agents/factory.py`, langchain 1.3.14), so the answer tool cannot be named under it. `langgraph_last` has no response format: `submit_answer` is an ordinary tool with the same schema, name and description `ToolStrategy` sends, after the contract tools, and a `wrap_model_call` middleware sets the tool choice and ends the run on an answer (`last_turn_middleware` in `src/evals/qa/frameworks.py`).
+- Requests on the wire (no model call; `docs/request_capture_langgraph_last_2026-12-23.json`): at the limit, 10 requests; tools, settings and calls 1 to 9 identical to `langgraph_auto`; call 10 adds tether's notice, word for word from `TERMINAL.notice`, and names `submit_answer`. After an invalid answer the run ends, as in `langgraph_auto`.
+- Two differences from `ToolStrategy`, neither seen to matter here: two answers in one turn keep the first (`ToolStrategy` returns an error and retries), and contract tools called in the same turn as an answer are not run.
+- The existing systems are unchanged, so `langgraph` and `langgraph_auto` still permit an eleventh model call (6.1). `langgraph_last` does not: its 10th call names the answer tool, and a guard ends the run before an 11th.
+
+### 6.4 Predictions for the Strands runs (written 2026-12-24, before the runs, by Claude Code)
+
+`strands_last` is `qa_strands` with the last-turn rule added as a Strands middleware (`strands_last_turn` in `src/evals/qa/frameworks.py`). These were written by the agent that built it, after seeing the LangGraph results in 6.3, not by the author of 6.2.
+
+| Run | Prediction |
+|---|---|
+| Haiku, `strands`, 5 trials | 0 to 3 of 255 end with no answer (the single trial had 0 of 51) |
+| `strands_last`, Haiku, 5 trials | 0 of 255 end with no answer |
+| `strands_last`, Luna, 5 trials | 0 of 255 end with no answer (the saved `strands` run had 10); model calls and tokens within 10% of `strands` |
+| Accuracy over all runs, `strands_last` against `strands` | Higher or equal on Luna; within 2 runs either way on Haiku. Wrong answers rise on Luna |
+
+### 6.5 Results of the Strands runs (2026-12-24)
+
+51 questions × 5 trials each; Haiku 5.5 with `EVAL_THINKING=disabled`. Counts from `uv run python scripts/outcomes.py`. The section above is left as written before the runs.
+
+| Prediction | Result | |
+|---|---|---|
+| Haiku, `strands`: 0 to 3 of 255 with no answer | 0 of 255 | hit |
+| `strands_last`, Haiku: 0 of 255 with no answer | 0 of 255 | hit |
+| `strands_last`, Luna: 0 of 255 with no answer | 1 of 255 | miss |
+| `strands_last`, Luna: model calls and tokens within 10% of `strands` | calls 4.22 against 4.14 (+2.0%); tokens 11.2k against 11.1k (+1.7%) | hit |
+| Accuracy over all runs, `strands_last` ≥ `strands` on Luna | 0.867 against 0.847 | hit |
+| Within 2 runs either way on Haiku | 238 right against 239 | hit |
+| Wrong answers rise on Luna | 33 against 29 | hit |
+
+The Luna miss is not a run that ran out of turns: `qa-045`, trial 1, replied with text and no tool call on its 7th model call (`stop_reason=end_turn`), so the run ended before the last turn, where the rule acts. tether and `langgraph_last` end such a run the same way. All ten Luna runs and both Haiku runs that reached the 10th call answered there; the saved `strands` run had ten runs end at the turn limit.
+
+**The three policies in Strands** (right / wrong / no answer, of 255):
+
+| Policy, in Strands | Luna | Haiku 5.5 |
+|---|---|---|
+| Tool choice left to the model (`strands`) | 216 / 29 / 10 | 239 / 16 / 0 |
+| Left to the model; answer tool named on the last call (`strands_last`) | 221 / 33 / 1 | 238 / 17 / 0 |
+
+Strands has no "tool required on every turn" configuration in this harness. The Luna `strands` row is the saved run of 2026-11-26; every other cell is new. Tokens per run, same order: Luna 11.1k, 11.2k; Haiku 18.4k, 19.8k.
+
+How `strands_last` is built: an `InvokeModelStage.Input` middleware (`strands.middleware`, public API) leaves calls 1 to 9 as Strands builds them (no tool choice sent) and, on the 10th, appends tether's notice as a user message to that call's copy of the messages and names `submit_answer`. Strands' turn limit stops the run before an 11th call. Requests on the wire: `docs/request_capture_strands_last_2026-12-24.json` (10 requests at the limit; tools, settings and calls 1 to 9 identical to `strands`; the notice word for word as tether's; after an invalid answer, unchanged from `strands`). On Anthropic the notice is a second user message after the tool results, where tether merges the two; a two-call check on Haiku accepted it.
+
 ## 7. Validation before a case is admitted
 
 - Every typed value is read back from its evidence section in the rendered fixture by the corpus validator's reader.

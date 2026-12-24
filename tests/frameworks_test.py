@@ -2,7 +2,7 @@
 
 import json
 import re
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Sequence
 from pathlib import Path
 from typing import Any, ClassVar, cast
 
@@ -155,6 +155,108 @@ def test_strands_without_submission_is_incomplete(
     )
 
 
+class RecordingStrandsModel(ScriptedStrandsModel):
+    """Also records, per model call, the messages and tool choice it was sent."""
+
+    def __init__(self, script: list[tuple[str, dict[str, Any]]]) -> None:
+        super().__init__(script)
+        self.sent: list[list[Any]] = []
+        self.choices: list[Any] = []
+
+    async def stream(
+        self, messages: Any, tool_specs: Any = None, *args: Any, **kwargs: Any
+    ) -> AsyncIterator[Any]:  # type: ignore[override]
+        self.sent.append(json.loads(json.dumps(messages, default=str)))
+        self.choices.append(kwargs.get("tool_choice"))
+        async for event in super().stream(messages, tool_specs, *args, **kwargs):
+            yield event
+
+
+def use_recording_strands(
+    monkeypatch: pytest.MonkeyPatch, script: Sequence[tuple[str, dict[str, Any]]]
+) -> RecordingStrandsModel:
+    model = RecordingStrandsModel(list(script))
+
+    def factory(**_: Any) -> RecordingStrandsModel:
+        return model
+
+    monkeypatch.setattr("strands.models.openai.OpenAIModel", factory)
+    return model
+
+
+def notice_count(messages: list[Any], notice: str) -> int:
+    return sum(
+        1 for m in messages for block in m.get("content", []) if block.get("text") == notice
+    )
+
+
+def test_strands_last_changes_only_the_tenth_call(
+    monkeypatch: pytest.MonkeyPatch, corpus: dict[str, str], question: Any
+) -> None:
+    from evals.qa.frameworks import strands_last_system
+    from evals.qa.systems import AGENT_TURNS, TERMINAL
+
+    model = use_recording_strands(
+        monkeypatch, [SEARCH] * (AGENT_TURNS - 1) + [("submit_answer", ANSWER)]
+    )
+    system = strands_last_system(corpus)
+    result = system.run(question)
+    assert system.id == "qa_strands_last"
+    assert result.response == QAResponse.model_validate(ANSWER)
+    assert model.calls == AGENT_TURNS
+    assert model.choices == [None] * (AGENT_TURNS - 1) + [{"tool": {"name": "submit_answer"}}]
+    for messages in model.sent[:-1]:  # calls 1 to 9: no notice
+        assert notice_count(messages, TERMINAL.notice) == 0
+    last = model.sent[-1][-1]
+    assert last["role"] == "user" and last["content"] == [{"text": TERMINAL.notice}]
+    assert notice_count(model.sent[-1], TERMINAL.notice) == 1
+
+
+def test_strands_last_makes_no_eleventh_call(
+    monkeypatch: pytest.MonkeyPatch, corpus: dict[str, str], question: Any
+) -> None:
+    from evals.qa.frameworks import strands_last_system
+    from evals.qa.systems import AGENT_TURNS
+
+    # a model that ignores the named tool and searches again
+    model = use_recording_strands(monkeypatch, [SEARCH] * (AGENT_TURNS + 2))
+    result = strands_last_system(corpus).run(question)
+    assert result.response is None and result.failure
+    assert model.calls == AGENT_TURNS
+
+
+def test_strands_last_early_answer_is_untouched(
+    monkeypatch: pytest.MonkeyPatch, corpus: dict[str, str], question: Any
+) -> None:
+    from evals.qa.frameworks import strands_last_system
+
+    model = use_recording_strands(monkeypatch, [SEARCH, ("submit_answer", ANSWER)])
+    result = strands_last_system(corpus).run(question)
+    assert result.response == QAResponse.model_validate(ANSWER)
+    assert model.choices == [None, None]
+
+
+def test_strands_last_turn_keeps_the_notice_out_of_the_history() -> None:
+    from strands.middleware import InvokeModelContext
+
+    from evals.qa.frameworks import strands_last_turn
+
+    history: list[Any] = [
+        {"role": "user", "content": [{"text": "Question: q"}]},
+        {"role": "assistant", "content": [{"text": "a"}]},
+    ]
+    context = InvokeModelContext(
+        agent=cast(Any, None), messages=list(history), system_prompt="s",
+        tool_specs=[], tool_choice=None, invocation_state={}, model=cast(Any, None),
+    )
+    changed = strands_last_turn("submit_answer", "last", turns=2)(context)
+    assert changed.messages[-1] == {"role": "user", "content": [{"text": "last"}]}
+    assert changed.tool_choice == {"tool": {"name": "submit_answer"}}
+    assert context.messages == history  # the context passed in is not changed
+    untouched = strands_last_turn("submit_answer", "last", turns=3)(context)
+    assert untouched is context
+
+
 # ---- LangGraph ----
 
 
@@ -235,6 +337,99 @@ def test_langgraph_auto_lets_the_model_choose(
     assert system.id == "qa_langgraph_auto"
     assert ScriptedChatModel.bound_kwargs["tool_choice"] == "auto"
     assert result.response == QAResponse.model_validate(ANSWER)
+
+
+class RecordingChatModel(ScriptedChatModel):
+    """Also records, per model call, the tool choice it was bound with and the messages."""
+
+    choices: ClassVar[list[Any]] = []
+    sent: ClassVar[list[list[BaseMessage]]] = []
+
+    def bind_tools(self, tools: Any, **kwargs: Any) -> Any:  # type: ignore[override]
+        RecordingChatModel.choices.append(kwargs.get("tool_choice"))
+        return super().bind_tools(tools, **kwargs)
+
+    def _generate(self, messages: list[BaseMessage], *args: Any, **kwargs: Any) -> Any:
+        RecordingChatModel.sent.append(list(messages))
+        return super()._generate(messages, *args, **kwargs)
+
+
+def use_recording(
+    monkeypatch: pytest.MonkeyPatch, calls: Sequence[tuple[str, dict[str, Any]]]
+) -> None:
+    RecordingChatModel.choices, RecordingChatModel.sent = [], []
+    responses = [
+        AIMessage(content="", tool_calls=[{"name": n, "args": a, "id": f"c{i}"}])
+        for i, (n, a) in enumerate(calls)
+    ]
+
+    def factory(**_: Any) -> RecordingChatModel:
+        return RecordingChatModel(responses=cast(list[BaseMessage], responses))
+
+    monkeypatch.setattr("langchain_openai.ChatOpenAI", factory)
+
+
+def test_langgraph_last_changes_only_the_tenth_call(
+    monkeypatch: pytest.MonkeyPatch, corpus: dict[str, str], question: Any
+) -> None:
+    from langchain_core.messages import HumanMessage
+
+    from evals.qa.frameworks import langgraph_last_system
+    from evals.qa.systems import AGENT_TURNS, TERMINAL
+
+    use_recording(monkeypatch, [SEARCH] * (AGENT_TURNS - 1) + [("submit_answer", ANSWER)])
+    system = langgraph_last_system(corpus)
+    result = system.run(question)
+    assert system.id == "qa_langgraph_last"
+    assert result.response == QAResponse.model_validate(ANSWER)
+    assert result.model_calls == AGENT_TURNS
+    assert RecordingChatModel.choices == ["auto"] * (AGENT_TURNS - 1) + ["submit_answer"]
+    notice = TERMINAL.notice
+    for messages in RecordingChatModel.sent[:-1]:  # calls 1 to 9: no notice
+        assert not any(m.content == notice for m in messages)
+    last = RecordingChatModel.sent[-1][-1]
+    assert isinstance(last, HumanMessage) and last.content == notice
+    # the notice is sent on that call only, as tether sends it
+    assert sum(m.content == notice for m in RecordingChatModel.sent[-1]) == 1
+
+
+def test_langgraph_last_makes_no_eleventh_call(
+    monkeypatch: pytest.MonkeyPatch, corpus: dict[str, str], question: Any
+) -> None:
+    from evals.qa.frameworks import langgraph_last_system
+    from evals.qa.systems import AGENT_TURNS
+
+    # a model that ignores the named tool and searches again
+    use_recording(monkeypatch, [SEARCH] * (AGENT_TURNS + 2))
+    result = langgraph_last_system(corpus).run(question)
+    assert result.response is None and result.failure
+    assert result.model_calls == AGENT_TURNS
+    assert len(RecordingChatModel.sent) == AGENT_TURNS
+
+
+def test_langgraph_last_early_answer_is_untouched(
+    monkeypatch: pytest.MonkeyPatch, corpus: dict[str, str], question: Any
+) -> None:
+    from evals.qa.frameworks import langgraph_last_system
+
+    use_recording(monkeypatch, [SEARCH, ("submit_answer", ANSWER)])
+    result = langgraph_last_system(corpus).run(question)
+    assert result.response == QAResponse.model_validate(ANSWER)
+    assert RecordingChatModel.choices == ["auto", "auto"]
+    assert result.tool_calls == {"search_contracts": 1}
+
+
+def test_langgraph_last_invalid_submission_is_incomplete(
+    monkeypatch: pytest.MonkeyPatch, corpus: dict[str, str], question: Any
+) -> None:
+    from evals.qa.frameworks import langgraph_last_system
+
+    invalid: dict[str, Any] = {"answer": {"kind": "days", "value": "x"}, "evidence": []}
+    use_recording(monkeypatch, [("submit_answer", invalid), SEARCH])
+    result = langgraph_last_system(corpus).run(question)
+    assert result.response is None
+    assert result.failure == "no valid structured response"
+    assert result.model_calls == 1  # the run ends, as langgraph_auto's does
 
 
 # ---- scalar extraction ----

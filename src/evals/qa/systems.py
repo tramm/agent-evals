@@ -218,12 +218,28 @@ def langgraph_auto_system(corpus: dict[str, str]) -> QASystem:
     return build(corpus, tool_choice="auto")
 
 
+def strands_last_system(corpus: dict[str, str]) -> QASystem:
+    """Strands; tether's last-turn rule on the 10th call."""
+    from .frameworks import strands_last_system as build
+
+    return build(corpus)
+
+
+def langgraph_last_system(corpus: dict[str, str]) -> QASystem:
+    """LangGraph, tool choice left to the model; tether's last-turn rule on the 10th call."""
+    from .frameworks import langgraph_last_system as build
+
+    return build(corpus)
+
+
 SYSTEMS: dict[str, Callable[[dict[str, str]], QASystem]] = {
     "gold": gold_system,
     "full": full_system,
     "rag": rag_system,
     "agent": agent_system,
     "strands": strands_system,
+    "strands_last": strands_last_system,
     "langgraph": langgraph_system,
     "langgraph_auto": langgraph_auto_system,
+    "langgraph_last": langgraph_last_system,
 }
