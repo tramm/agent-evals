@@ -123,6 +123,7 @@ rescored from these with `--report`, with no model calls.
 | LangGraph, tool choice left to the model, 5 trials | 2026-12-23, `claude-haiku-5-5` | `qa_langgraph_auto@claude-haiku-5-5/1798038578-42444.jsonl` |
 | LangGraph, answer tool named on the last call (`langgraph_last`), 5 trials | 2026-12-24, `claude-haiku-5-5` | `qa_langgraph_last@claude-haiku-5-5/1798115046-67648.jsonl` |
 | LangGraph, answer tool named on the last call (`langgraph_last`), 5 trials | 2026-12-24, `gpt-5.6-luna` | `qa_langgraph_last@gpt-5.6-luna/1798115581-67995.jsonl` |
+| tether, 5 trials | 2026-12-24, `claude-haiku-5-5` | `qa_agent@claude-haiku-5-5/1798134681-76384.jsonl` |
 | Strands, 5 trials | 2026-12-24, `claude-haiku-5-5` | `qa_strands@claude-haiku-5-5/1798116706-69185.jsonl` |
 | Strands, answer tool named on the last call (`strands_last`), 5 trials | 2026-12-24, `claude-haiku-5-5` | `qa_strands_last@claude-haiku-5-5/1798116981-69287.jsonl` |
 | Strands, answer tool named on the last call (`strands_last`), 5 trials | 2026-12-24, `gpt-5.6-luna` | `qa_strands_last@gpt-5.6-luna/1798117266-69493.jsonl` |
