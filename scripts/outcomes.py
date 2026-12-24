@@ -35,6 +35,8 @@ CITED = [
     "qa_strands@claude-haiku-5-5/1798116706-69185.jsonl",
     "qa_strands_last@claude-haiku-5-5/1798116981-69287.jsonl",
     "qa_strands_last@gpt-5.6-luna/1798117266-69493.jsonl",
+    # tether on Haiku, 5 trials (docs/qa_suite.md, 6.6 and 6.7)
+    "qa_agent@claude-haiku-5-5/1798134681-76384.jsonl",
 ]
 TOOLS = ("list_contracts", "search_contracts", "read_section")
 

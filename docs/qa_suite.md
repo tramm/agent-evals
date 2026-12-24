@@ -203,6 +203,36 @@ Strands has no "tool required on every turn" configuration in this harness. The 
 
 How `strands_last` is built: an `InvokeModelStage.Input` middleware (`strands.middleware`, public API) leaves calls 1 to 9 as Strands builds them (no tool choice sent) and, on the 10th, appends tether's notice as a user message to that call's copy of the messages and names `submit_answer`. Strands' turn limit stops the run before an 11th call. Requests on the wire: `docs/request_capture_strands_last_2026-12-24.json` (10 requests at the limit; tools, settings and calls 1 to 9 identical to `strands`; the notice word for word as tether's; after an invalid answer, unchanged from `strands`). On Anthropic the notice is a second user message after the tool results, where tether merges the two; a two-call check on Haiku accepted it.
 
+### 6.6 Prediction for tether on Haiku, 5 trials (written 2026-12-24, before the run, by Claude Code)
+
+The saved tether run on Haiku 5.5 is one trial; the LangGraph and Strands runs above are five. Written after seeing 6.3 and 6.5.
+
+| Run | Prediction |
+|---|---|
+| Haiku, `agent` (tether), 5 trials | 0 to 2 of 255 end with no answer (the single trial had 0 of 51); accuracy over all runs within 3 points of `strands_last` and `langgraph_last` on Haiku (0.933 and 0.922) |
+
+### 6.7 Result for tether on Haiku, 5 trials (2026-12-24)
+
+| Prediction | Result | |
+|---|---|---|
+| 0 to 2 of 255 with no answer | 0 of 255 | hit |
+| Accuracy over all runs within 3 points of `strands_last` and `langgraph_last` | 0.941 against 0.933 and 0.922 | hit |
+
+No run reached the last turn (the most was 9 model calls), so on Haiku tether's last-turn rule was never applied.
+
+**The three runtimes on Haiku 5.5, 5 trials each** (right / wrong / no answer, of 255; `EVAL_THINKING=disabled`):
+
+| Runtime and policy | Right / wrong / no answer | Calls per run | Tokens per run |
+|---|---|---|---|
+| tether (`agent`): left to the model; answer tool named on the last call | 240 / 15 / 0 | 3.49 | 21.6k |
+| Strands, left to the model (`strands`) | 239 / 16 / 0 | 3.52 | 18.4k |
+| Strands, answer tool named on the last call (`strands_last`) | 238 / 17 / 0 | 3.58 | 19.8k |
+| LangGraph, a tool required on every turn (`langgraph`) | 196 / 27 / 32 | 4.67 | 36.1k |
+| LangGraph, left to the model (`langgraph_auto`) | 234 / 21 / 0 | 3.83 | 22.0k |
+| LangGraph, answer tool named on the last call (`langgraph_last`) | 235 / 20 / 0 | 3.87 | 21.9k |
+
+With the tool choice left to the model, the three runtimes are within 6 right answers of each other on Haiku; the policy of requiring a tool on every turn is the one that differs.
+
 ## 7. Validation before a case is admitted
 
 - Every typed value is read back from its evidence section in the rendered fixture by the corpus validator's reader.
