@@ -67,16 +67,36 @@ what LangChain's tool-form structured output (`ToolStrategy`) sends: some tool o
 every turn. Unforced, LangGraph costs what the other two do, and runs out of turns as
 Strands does.
 
-**On Claude Haiku 5.5** (2026-11-30 and 12-01, thinking off, 1 trial). Haiku 5.5 with
-thinking off is the only current Claude model that accepts both a forced tool choice
-and thinking off, which keeps the request equal to the Luna runs:
+**On Claude Haiku 5.5, 51 × 5 trials** (2026-12-23 and 12-24, thinking off). Haiku 5.5
+with thinking off is the only current Claude model that accepts both a forced tool
+choice and thinking off, which keeps the request equal to the Luna runs:
 
 | | tether | Strands | LangGraph, forced | LangGraph, unforced |
 |---|---|---|---|---|
-| Accuracy, completed runs | 0.902 | 0.941 | 0.886 | 0.941 |
-| Accuracy, all runs | 0.902 | 0.941 | 0.765 | 0.941 |
-| Runs with no answer | 0 | 0 | 7 | 0 |
-| Model calls per run | 3.5 | 3.5 | 4.8 | 3.7 |
+| Accuracy, completed runs | 0.941 | 0.937 | 0.879 | 0.918 |
+| Accuracy, all runs | 0.941 | 0.937 | 0.769 | 0.918 |
+| Runs with no answer | 0 | 0 | 32 | 0 |
+| Model calls per run | 3.5 | 3.5 | 4.7 | 3.8 |
+| Tokens per run | 21.6k | 18.4k | 36.1k | 22.0k |
+
+On Haiku no run runs out of turns unless a tool is forced on every turn: the 32 forced
+LangGraph runs with no answer are search loops stopped at the step limit. The earlier
+single trial had 7 of 51.
+
+**The last-turn rule in the other two runtimes** (51 × 5 trials). tether's rule (on the
+last permitted call, a notice and the answer tool named) added to Strands and to LangGraph
+with tool choice left to the model, as `strands_last` and `langgraph_last`. Accuracy over
+all runs, with runs that ended with no answer in brackets:
+
+| | Strands | Strands, last-turn rule | LangGraph, unforced | LangGraph, last-turn rule |
+|---|---|---|---|---|
+| Luna | 0.847 (10) | 0.867 (1) | 0.859 (10) | 0.878 (0) |
+| Haiku 5.5 | 0.937 (0) | 0.933 (0) | 0.918 (0) | 0.922 (0) |
+
+On Luna the rule removes the runs that end at the turn limit; the one left in Strands is a
+text reply on the 7th call, before the last turn. On Haiku there were none to remove.
+Predictions made before these runs, and how each rule is built: `docs/qa_suite.md`,
+sections 6.2 to 6.7.
 
 **Scalars** (2026-11-26, 3 trials), accuracy over completed runs / all runs (an incomplete
 run counted wrong): tether 0.981 / 0.981, Strands 0.982 / 0.982, LangGraph 0.979 / 0.953.
@@ -111,7 +131,7 @@ rescored from these with `--report`, with no model calls.
 |---|---|---|
 | Questions, 5 trials | 2026-11-26, `gpt-5.6-luna` | `qa_gold@gpt-5.6-luna/1795713219-79590.jsonl`, `qa_rag@…/1795713315-79764.jsonl`, `qa_agent@…/1795713399-79919.jsonl`, `qa_strands@…/1795713765-80594.jsonl`, `qa_langgraph@…/1795714067-81112.jsonl` |
 | LangGraph unforced, 5 trials | 2026-12-01, `gpt-5.6-luna` | `qa_langgraph_auto@gpt-5.6-luna/1796116662-45914.jsonl` |
-| On Claude | 2026-11-30 and 12-01, `claude-haiku-5-5` | `qa_agent@claude-haiku-5-5/1796042835-40199.jsonl`, `qa_strands@…/1796042898-40350.jsonl`, `qa_langgraph@…/1796042963-40467.jsonl`, `qa_langgraph_auto@…/1796109368-42340.jsonl` |
+| On Claude, 1 trial (history) | 2026-11-30 and 12-01, `claude-haiku-5-5` | `qa_agent@claude-haiku-5-5/1796042835-40199.jsonl`, `qa_strands@…/1796042898-40350.jsonl`, `qa_langgraph@…/1796042963-40467.jsonl`, `qa_langgraph_auto@…/1796109368-42340.jsonl` |
 | Scalars, 3 trials | 2026-11-26, `gpt-5.6-luna` | `agent@gpt-5.6-luna/1795693602-40485.jsonl`, `strands@…/1795693788-40921.jsonl`, `langgraph@…/1795693945-41267.jsonl` |
 | Forced tool choice sent unforced (tether's last turn, 3 turns) | 2026-11-30, `claude-haiku-5-5` | `qa_agent@claude-haiku-5-5+no-forcing+turns3/1796043195-41096.jsonl` |
 | Fault cases | 2026-11-30 | `docs/faults/results_2026-11-30.json` |
