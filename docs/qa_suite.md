@@ -165,6 +165,17 @@ How `langgraph_last` is built, and how it differs from the other two:
 - Two differences from `ToolStrategy`, neither seen to matter here: two answers in one turn keep the first (`ToolStrategy` returns an error and retries), and contract tools called in the same turn as an answer are not run.
 - The existing systems are unchanged, so `langgraph` and `langgraph_auto` still permit an eleventh model call (6.1). `langgraph_last` does not: its 10th call names the answer tool, and a guard ends the run before an 11th.
 
+### 6.4 Predictions for the Strands runs (written 2026-12-24, before the runs, by Claude Code)
+
+`strands_last` is `qa_strands` with the last-turn rule added as a Strands middleware (`strands_last_turn` in `src/evals/qa/frameworks.py`). These were written by the agent that built it, after seeing the LangGraph results in 6.3, not by the author of 6.2.
+
+| Run | Prediction |
+|---|---|
+| Haiku, `strands`, 5 trials | 0 to 3 of 255 end with no answer (the single trial had 0 of 51) |
+| `strands_last`, Haiku, 5 trials | 0 of 255 end with no answer |
+| `strands_last`, Luna, 5 trials | 0 of 255 end with no answer (the saved `strands` run had 10); model calls and tokens within 10% of `strands` |
+| Accuracy over all runs, `strands_last` against `strands` | Higher or equal on Luna; within 2 runs either way on Haiku. Wrong answers rise on Luna |
+
 ## 7. Validation before a case is admitted
 
 - Every typed value is read back from its evidence section in the rendered fixture by the corpus validator's reader.
